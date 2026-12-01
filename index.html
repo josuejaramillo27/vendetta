@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vendetta | Trattoria & Pizzería Gourmet - Delivery Express</title>
-  <meta name="description" content="Vendetta: Pizzería artesanal al horno de leña, pastas frescas y cortes gourmet en Lima. Haz tu pedido online con delivery calculado en tiempo real.">
+  <title>Vendetta | Carnes · Pizzas · Parrillas</title>
+  <meta name="description" content="Vendetta: Carnes al cilindro, pizzas artesanales y parrillas al carbón. Pide directo a tu mesa, para recoger o por delivery sin intermediarios.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Fondo Ambiental con Partículas y Gradientes Dinámicos -->
+  <!-- Fondo Ambiental Nocturno e Industrial Cálido -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="glow-orb orb-1"></div>
     <div class="glow-orb orb-2"></div>
@@ -20,7 +21,6 @@
     <div class="ambient-grid"></div>
   </div>
 
-  <!-- Contenedor Principal de la Aplicación -->
   <div id="app" class="app-container">
 
     <!-- ============================================== -->
@@ -28,20 +28,18 @@
     <!-- ============================================== -->
     <header class="main-header" id="mainHeader">
       <div class="header-container">
-        <!-- Logo y Marca -->
+        <!-- Logo Oficial (5 toques rápidos abren acceso admin secreto) -->
         <a href="#menu" class="brand-logo" id="brandLogoBtn">
-          <div class="logo-flame">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2C9.5 5.5 8 8 8 11.5c0 2.2 1.8 4 4 4s4-1.8 4-4c0-3.5-1.5-6-4-9.5zm-5 13c0 3.9 3.1 7 7 7s7-3.1 7-7c0-2.4-1.2-4.5-3-5.8.1.8.1 1.7-.1 2.5-.5 2-2 3.5-4 3.7.1-.8 0-1.6-.3-2.4C12.7 13.8 12 14.8 12 16c0 1.1-.9 2-2 2s-2-.9-2-2c0-.3 0-.6.1-.9C7.4 15.6 7 16.3 7 17z"/>
-            </svg>
+          <div class="logo-badge-frame">
+            <img src="assets/logo-vendetta.png" alt="Vendetta Logo" class="brand-logo-img">
           </div>
           <div class="brand-info">
             <span class="brand-name">VENDETTA</span>
-            <span class="brand-tagline">FORNO & TRATTORIA</span>
+            <span class="brand-tagline">CARNES · PIZZAS · PARRILLAS</span>
           </div>
         </a>
 
-        <!-- Indicador de Estado del Local en Tiempo Real -->
+        <!-- Indicador de Estado del Local -->
         <div class="store-status-pill" id="storeStatusPill">
           <span class="status-dot"></span>
           <span class="status-text" id="statusText">Verificando...</span>
@@ -50,41 +48,34 @@
         <!-- Enlaces de Navegación del Cliente -->
         <nav class="client-nav" id="clientNav">
           <button class="nav-link active" data-view="menu" id="navMenuBtn">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            <i data-lucide="utensils-crossed" class="nav-icon"></i>
             <span>Carta</span>
           </button>
           <button class="nav-link" data-view="reservas" id="navReservasBtn">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <i data-lucide="calendar-days" class="nav-icon"></i>
             <span>Reservas</span>
           </button>
           <button class="nav-link" data-view="resenas" id="navResenasBtn">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <i data-lucide="star" class="nav-icon"></i>
             <span>Reseñas</span>
           </button>
         </nav>
 
         <!-- Acciones Rápidas del Header -->
         <div class="header-actions">
+          <!-- Acceso rápido Seguimiento de Pedido Activo -->
+          <button class="track-order-header-btn hidden" id="trackOrderHeaderBtn" aria-label="Seguir mi pedido">
+            <i data-lucide="clock" class="nav-icon"></i>
+            <span>Seguir mi Pedido</span>
+          </button>
+
           <!-- Botón de Carrito con Contador -->
           <button class="cart-trigger-btn" id="openCartBtn" aria-label="Abrir carrito de compras">
             <span class="cart-icon-wrapper">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="9" cy="21" r="1"></circle>
-                <circle cx="20" cy="21" r="1"></circle>
-                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-              </svg>
+              <i data-lucide="shopping-bag"></i>
               <span class="cart-badge" id="cartBadgeCount">0</span>
             </span>
             <span class="cart-total-preview" id="cartTotalPreview">S/ 0.00</span>
-          </button>
-
-          <!-- Acceso Administrativo Protegido -->
-          <button class="admin-portal-btn" id="adminAccessBtn" title="Acceso al Panel Administrador">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-            <span class="admin-label">Admin</span>
           </button>
         </div>
       </div>
@@ -99,41 +90,45 @@
       <section class="hero-section">
         <div class="hero-content">
           <div class="hero-badge">
-            <span class="badge-fire">🔥</span>
-            <span>Auténtica Cocina Italo-Mediterránea al Carbón</span>
+            <i data-lucide="flame" class="badge-icon"></i>
+            <span>Fuego Real · Brasas &amp; Horno Artesanal</span>
           </div>
           <h1 class="hero-title">
-            Pasión por la masa, <span class="text-gradient">lealtad al fuego.</span>
+            Sabor nocturno a la brasa, <span class="text-gradient">directo a tu mesa o casa.</span>
           </h1>
           <p class="hero-description">
-            Pizzas fermentadas 72 horas, pastas artesanales hechas en casa y carnes prémium. Entrega veloz con rastreo de distancia en tiempo real.
+            Chancho al palo y al cilindro, parrillas abundantes, pizzas artesanales, hamburguesas al grill y piqueos para compartir. Pide directo sin comisiones de apps.
           </p>
           <div class="hero-highlights">
             <div class="highlight-chip">
-              <span class="chip-icon">🛵</span>
-              <span>Delivery con cálculo por Km</span>
+              <i data-lucide="utensils" class="chip-lucide"></i>
+              <span>Pedir desde tu Mesa</span>
             </div>
             <div class="highlight-chip">
-              <span class="chip-icon">⏱️</span>
-              <span>Despacho en 35-45 min</span>
+              <i data-lucide="bike" class="chip-lucide"></i>
+              <span>Delivery &amp; Recojo</span>
             </div>
             <div class="highlight-chip">
-              <span class="chip-icon">💳</span>
+              <i data-lucide="credit-card" class="chip-lucide"></i>
               <span>Yape / Plin / Tarjetas</span>
             </div>
           </div>
         </div>
+
         <div class="hero-banner-promo" id="heroPromoTrigger">
           <div class="promo-glow"></div>
           <div class="promo-card-mini">
-            <span class="promo-tag">OFERTA ESPECIAL</span>
-            <h3>Combo Vendetta Suprema</h3>
-            <p>1 Pizza Familiar + 1 Lasagna Trufada + 2 Bebidas Artesanales</p>
+            <span class="promo-tag">PROMOCIÓN DESTACADA</span>
+            <h3>Parrilla Power</h3>
+            <p>Mollejitas, pancitas, anticuchos, chorizo, chuleta de cerdo y sangría de 1 Lt. para disfrutar al máximo.</p>
             <div class="promo-price-row">
-              <span class="old-price">S/ 98.00</span>
-              <span class="new-price">S/ 69.90</span>
+              <span class="old-price">S/ 78.00</span>
+              <span class="new-price">S/ 64.90</span>
             </div>
-            <button class="btn-primary btn-sm" id="claimHeroPromoBtn">Aprovechar Oferta</button>
+            <button class="btn-primary btn-sm" id="claimHeroPromoBtn">
+              <i data-lucide="plus"></i>
+              <span>Agregar al Pedido</span>
+            </button>
           </div>
         </div>
       </section>
@@ -141,13 +136,15 @@
       <!-- BARRA DE FILTROS Y BÚSQUEDA DEL MENÚ -->
       <section class="menu-control-bar" id="menuControlBar">
         <div class="category-scroll-container" id="categoryTabs">
-          <!-- Se inyectan dinámicamente las categorías -->
+          <!-- Categorías dinámicas -->
         </div>
         <div class="search-and-sort">
           <div class="search-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" id="searchInput" placeholder="Buscar por nombre o ingrediente...">
-            <button class="clear-search-btn hidden" id="clearSearchBtn" aria-label="Limpiar búsqueda">&times;</button>
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Buscar plato, corte o bebida...">
+            <button class="clear-search-btn hidden" id="clearSearchBtn" aria-label="Limpiar búsqueda">
+              <i data-lucide="x"></i>
+            </button>
           </div>
         </div>
       </section>
@@ -159,7 +156,7 @@
           <span class="section-counter" id="productsCounter">Mostrando 0 platos</span>
         </div>
         <div class="products-grid" id="productsGrid">
-          <!-- Tarjetas de productos renderizadas por app.js -->
+          <!-- Tarjetas renderizadas por app.js -->
         </div>
       </section>
 
@@ -167,20 +164,29 @@
       <section class="reservas-section hidden" id="reservasSection">
         <div class="reservas-card">
           <div class="reservas-intro">
-            <span class="section-badge">EXPERIENCIA EXCLUSIVA</span>
-            <h2>Reserva tu Mesa en Vendetta</h2>
-            <p>Disfruta de una atmósfera íntima y el aroma de nuestro horno rústico. Garantizamos tu mesa con confirmación inmediata.</p>
+            <span class="section-badge">SALÓN NOCTURNO VENDETTA</span>
+            <h2>Reserva tu Mesa en el Local</h2>
+            <p>Asegura tu espacio bajo nuestras luces cálidas para disfrutar de nuestras parrillas, chancho al cilindro, pizzas y tragos de la barra.</p>
             <div class="reservas-features">
-              <div class="rf-item">📍 Av. Conquistadores 780, San Isidro</div>
-              <div class="rf-item">🥂 Copa de cortesía en reservas de +4 personas</div>
-              <div class="rf-item">🎶 Música ambiental en vivo viernes y sábados</div>
+              <div class="rf-item">
+                <i data-lucide="map-pin"></i>
+                <span>Salón Principal Vendetta — Atención de martes a domingo</span>
+              </div>
+              <div class="rf-item">
+                <i data-lucide="wine"></i>
+                <span>Barra de tragos, sangrías y cervezas heladas</span>
+              </div>
+              <div class="rf-item">
+                <i data-lucide="users"></i>
+                <span>Mesas amplias para grupos, cumpleaños y reuniones</span>
+              </div>
             </div>
           </div>
           <form class="reservas-form" id="reservasForm">
             <div class="form-row">
               <div class="form-group">
                 <label for="resNombre">Nombre Completo</label>
-                <input type="text" id="resNombre" required placeholder="Ej: Alessandro Rossi">
+                <input type="text" id="resNombre" required placeholder="Ej: Carlos Mendoza">
               </div>
               <div class="form-group">
                 <label for="resTelefono">Teléfono / WhatsApp</label>
@@ -199,10 +205,10 @@
                   <option value="13:00">1:00 PM</option>
                   <option value="14:00">2:00 PM</option>
                   <option value="15:00">3:00 PM</option>
-                  <option value="19:30">7:30 PM</option>
-                  <option value="20:30">8:30 PM</option>
-                  <option value="21:30">9:30 PM</option>
-                  <option value="22:30">10:30 PM</option>
+                  <option value="19:00">7:00 PM</option>
+                  <option value="20:00">8:00 PM</option>
+                  <option value="21:00">9:00 PM</option>
+                  <option value="22:00">10:00 PM</option>
                 </select>
               </div>
             </div>
@@ -210,24 +216,26 @@
               <div class="form-group">
                 <label for="resPersonas">Número de Personas</label>
                 <select id="resPersonas" required>
-                  <option value="1">1 Persona (Barra Gourmet)</option>
-                  <option value="2" selected>2 Personas (Mesa Romántica)</option>
-                  <option value="3">3 Personas</option>
-                  <option value="4">4 Personas (Mesa Familiar)</option>
+                  <option value="2" selected>2 Personas</option>
+                  <option value="4">4 Personas</option>
                   <option value="6">6 Personas</option>
-                  <option value="8">8+ Personas (Zona VIP)</option>
+                  <option value="8">8 Personas</option>
+                  <option value="10">10+ Personas (Grupo)</option>
                 </select>
               </div>
               <div class="form-group">
                 <label for="resOcasion">Ocasión Especial (Opcional)</label>
-                <input type="text" id="resOcasion" placeholder="Cumpleaños, Aniversario, Reunión...">
+                <input type="text" id="resOcasion" placeholder="Cumpleaños, Reencuentro, Cena...">
               </div>
             </div>
             <div class="form-group">
-              <label for="resNotas">Notas especiales o alergias</label>
-              <textarea id="resNotas" rows="2" placeholder="Ej: Preferencia mesa junto a la terraza, sin mariscos..."></textarea>
+              <label for="resNotas">Notas especiales</label>
+              <textarea id="resNotas" rows="2" placeholder="Ej: Mesa cerca a la barra, celebración especial..."></textarea>
             </div>
-            <button type="submit" class="btn-primary btn-block">Confirmar Reserva de Mesa</button>
+            <button type="submit" class="btn-primary btn-block">
+              <i data-lucide="check-circle"></i>
+              <span>Confirmar Reserva de Mesa</span>
+            </button>
           </form>
         </div>
       </section>
@@ -236,14 +244,14 @@
       <section class="resenas-section hidden" id="resenasSection">
         <div class="resenas-header-block">
           <div>
-            <span class="section-badge">VOZ DE NUESTROS COMENSALES</span>
-            <h2>Opiniones & Reseñas Reales</h2>
-            <p>La satisfacción de nuestra comunidad es nuestra mejor receta.</p>
+            <span class="section-badge">VOZ DE NUESTROS CLIENTES</span>
+            <h2>Opiniones &amp; Reseñas Reales</h2>
+            <p>La satisfacción en cada parrilla, pizza y servicio es nuestro sello.</p>
           </div>
           <div class="rating-overview-card" id="ratingOverviewCard">
             <div class="score-number" id="averageScore">4.9</div>
-            <div class="stars-visual" id="averageStars">⭐⭐⭐⭐⭐</div>
-            <span class="total-reviews-count" id="totalReviewsCount">Basado en 28 reseñas</span>
+            <div class="stars-visual" id="averageStars"></div>
+            <span class="total-reviews-count" id="totalReviewsCount">Basado en reseñas</span>
           </div>
         </div>
 
@@ -251,40 +259,40 @@
           <!-- Formulario para dejar reseña -->
           <div class="leave-review-card">
             <h3>Comparte tu Experiencia</h3>
-            <p>Tu opinión nos ayuda a perfeccionar cada creación.</p>
+            <p>Tu opinión nos ayuda a seguir mejorando cada plato y servicio.</p>
             <form id="reviewForm">
               <div class="form-group">
                 <label>Tu Calificación</label>
                 <div class="star-rating-selector" id="starRatingSelector">
-                  <button type="button" class="star-btn" data-value="1" aria-label="1 estrella">⭐</button>
-                  <button type="button" class="star-btn" data-value="2" aria-label="2 estrellas">⭐</button>
-                  <button type="button" class="star-btn" data-value="3" aria-label="3 estrellas">⭐</button>
-                  <button type="button" class="star-btn" data-value="4" aria-label="4 estrellas">⭐</button>
-                  <button type="button" class="star-btn active" data-value="5" aria-label="5 estrellas">⭐</button>
+                  <button type="button" class="star-btn active" data-value="1" aria-label="1 estrella"><i data-lucide="star"></i></button>
+                  <button type="button" class="star-btn active" data-value="2" aria-label="2 estrellas"><i data-lucide="star"></i></button>
+                  <button type="button" class="star-btn active" data-value="3" aria-label="3 estrellas"><i data-lucide="star"></i></button>
+                  <button type="button" class="star-btn active" data-value="4" aria-label="4 estrellas"><i data-lucide="star"></i></button>
+                  <button type="button" class="star-btn active" data-value="5" aria-label="5 estrellas"><i data-lucide="star"></i></button>
                 </div>
                 <input type="hidden" id="selectedStarValue" value="5">
               </div>
               <div class="form-group">
                 <label for="revTipo">¿Qué deseas calificar?</label>
                 <select id="revTipo" required>
-                  <option value="local">Experiencia en el Local / General</option>
-                  <option value="delivery">Servicio de Delivery & Empaque</option>
+                  <option value="local">Experiencia en Salón / Mesa</option>
+                  <option value="delivery">Servicio de Delivery &amp; Empaque</option>
                   <option value="producto">Un Plato o Producto Específico</option>
                 </select>
               </div>
               <div class="form-group hidden" id="revProductSelectGroup">
                 <label for="revProductoId">Selecciona el Plato</label>
                 <select id="revProductoId">
-                  <!-- Se llena dinámicamente con la lista de platos -->
+                  <!-- Dinámico -->
                 </select>
               </div>
               <div class="form-group">
                 <label for="revNombre">Tu Nombre</label>
-                <input type="text" id="revNombre" required placeholder="Ej: Claudia Morales">
+                <input type="text" id="revNombre" required placeholder="Ej: Andrea Salazar">
               </div>
               <div class="form-group">
                 <label for="revComentario">Tu Comentario</label>
-                <textarea id="revComentario" rows="3" required placeholder="¿Qué tal estuvo el sabor, temperatura y atención?..."></textarea>
+                <textarea id="revComentario" rows="3" required placeholder="¿Qué tal estuvo el sabor, porción y atención?..."></textarea>
               </div>
               <button type="submit" class="btn-primary btn-block">Publicar Mi Reseña</button>
             </form>
@@ -294,7 +302,7 @@
           <div class="reviews-list-container">
             <div class="reviews-filter-pills">
               <button class="filter-pill active" data-filter="all">Todas</button>
-              <button class="filter-pill" data-filter="local">Local</button>
+              <button class="filter-pill" data-filter="local">Salón</button>
               <button class="filter-pill" data-filter="delivery">Delivery</button>
               <button class="filter-pill" data-filter="producto">Platos</button>
             </div>
@@ -308,200 +316,178 @@
     </div>
 
     <!-- ============================================== -->
-    <!-- PANEL ADMINISTRADOR (SPA RENDER DENTRO DEL DOM) -->
+    <!-- PANEL INTERNO OPERATIVO (CAJA / COCINA / ADMIN)-->
     <!-- ============================================== -->
     <div id="adminViewContainer" class="view-section admin-view hidden">
       <div class="admin-header-bar">
         <div class="admin-title-area">
-          <span class="admin-badge">CONTROL PANEL</span>
-          <h2>Vendetta Hub Administrativo</h2>
-          <p>Supervisa ventas en vivo, despachos, reservas y tarifas de delivery.</p>
+          <span class="admin-badge">SISTEMA OPERATIVO INTERNO</span>
+          <h2>Vendetta — Control de Operaciones</h2>
+          <p>Flujo en vivo entre Caja, Cocina (KDS), Carta y Delivery.</p>
         </div>
         <div class="admin-header-actions">
           <button class="btn-outline" id="exitAdminBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            Volver a Tienda
+            <i data-lucide="log-out"></i>
+            <span>Volver a la Carta</span>
           </button>
         </div>
       </div>
 
-      <!-- Métricas Clave del Negocio -->
+      <!-- Métricas Clave -->
       <div class="metrics-grid">
         <div class="metric-card">
           <div class="metric-icon-wrap gold">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <i data-lucide="banknote"></i>
           </div>
           <div class="metric-info">
-            <span class="metric-label">Ingresos Totales</span>
+            <span class="metric-label">Ingresos del Día</span>
             <span class="metric-val" id="metricTotalIncome">S/ 0.00</span>
           </div>
         </div>
         <div class="metric-card">
           <div class="metric-icon-wrap red">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+            <i data-lucide="flame"></i>
           </div>
           <div class="metric-info">
-            <span class="metric-label">Pedidos Completados</span>
+            <span class="metric-label">En Cocina Ahora</span>
+            <span class="metric-val" id="metricKitchenOrders">0</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon-wrap emerald">
+            <i data-lucide="package-check"></i>
+          </div>
+          <div class="metric-info">
+            <span class="metric-label">Total Pedidos</span>
             <span class="metric-val" id="metricTotalOrders">0</span>
           </div>
         </div>
         <div class="metric-card">
           <div class="metric-icon-wrap blue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <i data-lucide="calendar-check"></i>
           </div>
           <div class="metric-info">
-            <span class="metric-label">Reservas Registradas</span>
+            <span class="metric-label">Reservas</span>
             <span class="metric-val" id="metricTotalReservations">0</span>
           </div>
         </div>
-        <div class="metric-card">
-          <div class="metric-icon-wrap emerald">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-          <div class="metric-info">
-            <span class="metric-label">Reputación Promedio</span>
-            <span class="metric-val" id="metricAvgRating">5.0 ⭐</span>
-          </div>
-        </div>
       </div>
 
-      <!-- Navegación por pestañas del Administrador -->
+      <!-- Navegación Operativa -->
       <div class="admin-tabs-nav">
-        <button class="admin-tab-btn active" data-tab="orders">📦 Pedidos Entrantes</button>
-        <button class="admin-tab-btn" data-tab="config">⚙️ Delivery & Local</button>
-        <button class="admin-tab-btn" data-tab="hours">⏰ Horarios de Atención</button>
-        <button class="admin-tab-btn" data-tab="products">🍕 Gestión de Menú</button>
-        <button class="admin-tab-btn" data-tab="reservations">📅 Lista de Reservas</button>
+        <button class="admin-tab-btn active" data-tab="caja">
+          <i data-lucide="inbox"></i>
+          <span>Caja (Recepción y Despacho)</span>
+          <span class="tab-count-badge hidden" id="badgeCajaCount">0</span>
+        </button>
+        <button class="admin-tab-btn" data-tab="cocina">
+          <i data-lucide="flame"></i>
+          <span>Cocina (Comandas KDS)</span>
+          <span class="tab-count-badge hidden" id="badgeCocinaCount">0</span>
+        </button>
+        <button class="admin-tab-btn" data-tab="products">
+          <i data-lucide="book-open"></i>
+          <span>Gestión de Carta</span>
+        </button>
+        <button class="admin-tab-btn" data-tab="config">
+          <i data-lucide="settings"></i>
+          <span>Local, Delivery &amp; PIN</span>
+        </button>
+        <button class="admin-tab-btn" data-tab="hours">
+          <i data-lucide="clock"></i>
+          <span>Horarios</span>
+        </button>
+        <button class="admin-tab-btn" data-tab="reservations">
+          <i data-lucide="calendar-days"></i>
+          <span>Reservas</span>
+        </button>
       </div>
 
-      <!-- PESTAÑA 1: PEDIDOS ENTRANTES -->
-      <div class="admin-tab-pane active" id="pane-orders">
-        <div class="pane-header">
-          <h3>Flujo de Pedidos en Vivo</h3>
-          <button class="btn-sm btn-outline" id="refreshOrdersBtn">🔄 Actualizar</button>
-        </div>
-        <div class="orders-table-wrapper">
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>ID Pedido</th>
-                <th>Cliente / Teléfono</th>
-                <th>Tipo</th>
-                <th>Detalle Items</th>
-                <th>Distancia / Envío</th>
-                <th>Total</th>
-                <th>Estado</th>
-                <th>Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="ordersTableBody">
-              <!-- Renderizado dinámico -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- PESTAÑA 2: CONFIGURACIÓN DE DELIVERY Y COORDENADAS -->
-      <div class="admin-tab-pane" id="pane-config">
+      <!-- PESTAÑA 1: CAJA (RECEPCIÓN Y DESPACHO) -->
+      <div class="admin-tab-pane active" id="pane-caja">
         <div class="admin-card-pane">
-          <h3>Tarifario de Delivery y Punto Base del Restaurante</h3>
-          <p>Configura las coordenadas geográficas de origen del local y la tarifa en Soles por kilómetro para el cálculo con Haversine.</p>
-          <form id="deliveryConfigForm">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="cfgRestaurantName">Nombre del Local</label>
-                <input type="text" id="cfgRestaurantName" value="Vendetta - Sede Principal">
-              </div>
-              <div class="form-group">
-                <label for="cfgRestaurantAddress">Dirección Base de Despacho</label>
-                <input type="text" id="cfgRestaurantAddress" value="Av. Conquistadores 780, San Isidro, Lima">
-              </div>
+          <div class="pane-header">
+            <div>
+              <h3>Caja — Recepción y Despacho</h3>
+              <p class="pane-subtitle">Acepta pedidos nuevos para enviarlos a Cocina y despacha las comandas listas según modalidad.</p>
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="cfgLat">Latitud Base (GPS)</label>
-                <input type="number" step="any" id="cfgLat" value="-12.09918" required>
-                <span class="field-hint">Ej: -12.09918 (San Isidro / Miraflores)</span>
+            <div class="caja-header-actions">
+              <div class="caja-filter-pills" id="cajaFilterPills">
+                <button class="filter-pill active" data-caja-filter="all">Todos</button>
+                <button class="filter-pill" data-caja-filter="enviado">Por Revisar</button>
+                <button class="filter-pill" data-caja-filter="en_cocina">En Cocina</button>
+                <button class="filter-pill" data-caja-filter="listo">Listos p/ Despacho</button>
+                <button class="filter-pill" data-caja-filter="finalizados">Despachados</button>
               </div>
-              <div class="form-group">
-                <label for="cfgLng">Longitud Base (GPS)</label>
-                <input type="number" step="any" id="cfgLng" value="-77.03708" required>
-                <span class="field-hint">Ej: -77.03708</span>
-              </div>
+              <button class="btn-sm btn-outline" id="refreshOrdersBtn">
+                <i data-lucide="refresh-cw"></i>
+                <span>Actualizar</span>
+              </button>
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="cfgCostPerKm">Costo por Kilómetro (S/ / Km)</label>
-                <input type="number" step="0.10" min="0.5" id="cfgCostPerKm" value="2.50" required>
-              </div>
-              <div class="form-group">
-                <label for="cfgMinDeliveryCost">Tarifa Mínima de Envío (S/)</label>
-                <input type="number" step="0.50" min="0" id="cfgMinDeliveryCost" value="5.00" required>
-              </div>
-              <div class="form-group">
-                <label for="cfgMaxDistanceKm">Radio Máximo de Cobertura (Km)</label>
-                <input type="number" step="1" min="1" id="cfgMaxDistanceKm" value="18" required>
-              </div>
-            </div>
-            <button type="submit" class="btn-primary">Guardar Configuración de Delivery</button>
-          </form>
+          </div>
+          <div class="orders-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Pedido</th>
+                  <th>Cliente</th>
+                  <th>Modalidad / Mesa</th>
+                  <th>Detalle de Platos</th>
+                  <th>Envío / Pago</th>
+                  <th>Total</th>
+                  <th>Estado</th>
+                  <th>Acción de Caja</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+                <!-- Renderizado dinámico -->
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
-      <!-- PESTAÑA 3: HORARIOS DE ATENCIÓN Y CONTROL DE TIENDA -->
-      <div class="admin-tab-pane" id="pane-hours">
+      <!-- PESTAÑA 2: COCINA (COMANDAS / KDS) -->
+      <div class="admin-tab-pane" id="pane-cocina">
         <div class="admin-card-pane">
-          <h3>Control de Horarios y Bloqueo de Pedidos</h3>
-          <p>Si un usuario intenta solicitar delivery o recojo fuera del horario permitido, la aplicación bloqueará el carrito con una alerta elegante.</p>
-          <form id="hoursConfigForm">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="cfgDeliveryOpen">Apertura Delivery (HH:MM)</label>
-                <input type="time" id="cfgDeliveryOpen" value="12:00" required>
-              </div>
-              <div class="form-group">
-                <label for="cfgDeliveryClose">Cierre Delivery (HH:MM)</label>
-                <input type="time" id="cfgDeliveryClose" value="23:30" required>
-              </div>
+          <div class="pane-header">
+            <div>
+              <h3>Cocina — Pantalla de Comandas (KDS)</h3>
+              <p class="pane-subtitle">Comandas aceptadas por Caja listas para preparación en parrilla, cilindro, horno y bar.</p>
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="cfgPickupOpen">Apertura Recojo en Local (HH:MM)</label>
-                <input type="time" id="cfgPickupOpen" value="12:00" required>
-              </div>
-              <div class="form-group">
-                <label for="cfgPickupClose">Cierre Recojo en Local (HH:MM)</label>
-                <input type="time" id="cfgPickupClose" value="23:00" required>
-              </div>
-            </div>
-            <div class="form-group toggle-group">
-              <label class="switch-label">
-                <input type="checkbox" id="cfgForceClosed">
-                <span class="toggle-slider"></span>
-                <span class="toggle-text">Cerrar tienda temporalmente (Cierre de emergencia / Feriado)</span>
-              </label>
-            </div>
-            <button type="submit" class="btn-primary">Actualizar Horarios y Estado</button>
-          </form>
+            <span class="kds-live-indicator">
+              <span class="status-dot"></span>
+              <span>En vivo</span>
+            </span>
+          </div>
+          <div class="kds-grid" id="kdsGrid">
+            <!-- Tarjetas KDS renderizadas por app.js -->
+          </div>
         </div>
       </div>
 
-      <!-- PESTAÑA 4: GESTIÓN DE PRODUCTOS DEL MENÚ -->
+      <!-- PESTAÑA 3: GESTIÓN DE CARTA -->
       <div class="admin-tab-pane" id="pane-products">
         <div class="admin-card-pane">
           <div class="pane-header">
-            <h3>Gestión de la Carta</h3>
-            <button class="btn-primary btn-sm" id="btnOpenNewProductModal">+ Agregar Nuevo Plato</button>
+            <div>
+              <h3>Gestión de la Carta Vendetta</h3>
+              <p class="pane-subtitle">Edita precios, variantes, disponibilidad y platos al instante.</p>
+            </div>
+            <button class="btn-primary btn-sm" id="btnOpenNewProductModal">
+              <i data-lucide="plus"></i>
+              <span>Agregar Nuevo Plato</span>
+            </button>
           </div>
           <div class="orders-table-wrapper">
             <table class="admin-table">
               <thead>
                 <tr>
                   <th>Imagen</th>
-                  <th>Nombre del Plato</th>
+                  <th>Plato y Variantes</th>
                   <th>Categoría</th>
                   <th>Precio (S/)</th>
-                  <th>Estado</th>
+                  <th>Disponibilidad</th>
                   <th>Acciones</th>
                 </tr>
               </thead>
@@ -511,113 +497,227 @@
             </table>
           </div>
           <div class="pane-footer-actions">
-            <button class="btn-danger-outline btn-sm" id="btnResetDefaultMenu">Restablecer Carta Predeterminada</button>
+            <button class="btn-danger-outline btn-sm" id="btnResetDefaultMenu">Restablecer Carta Oficial de Vendetta</button>
           </div>
         </div>
       </div>
 
-      <!-- PESTAÑA 5: LISTA DE RESERVAS -->
-      <div class="admin-tab-pane" id="pane-reservations">
-        <div class="pane-header">
-          <h3>Reservas de Mesa Registradas</h3>
-        </div>
-        <div class="orders-table-wrapper">
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>Código</th>
-                <th>Cliente</th>
-                <th>Teléfono</th>
-                <th>Fecha / Hora</th>
-                <th>Personas</th>
-                <th>Ocasión & Notas</th>
-                <th>Estado</th>
-                <th>Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="reservationsTableBody">
-              <!-- Renderizado por app.js -->
-            </tbody>
-          </table>
+      <!-- PESTAÑA 4: CONFIGURACIÓN DE LOCAL, DELIVERY Y PIN -->
+      <div class="admin-tab-pane" id="pane-config">
+        <div class="admin-card-pane">
+          <h3>Configuración del Local, Tarifas de Delivery y Seguridad</h3>
+          <p class="pane-subtitle">Define el punto base para el cálculo Haversine, tarifas por kilómetro y tu PIN de acceso interno.</p>
+          <form id="deliveryConfigForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cfgRestaurantName">Nombre del Local</label>
+                <input type="text" id="cfgRestaurantName" required>
+              </div>
+              <div class="form-group">
+                <label for="cfgRestaurantAddress">Dirección Base del Local</label>
+                <input type="text" id="cfgRestaurantAddress" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cfgLat">Latitud Base (GPS)</label>
+                <input type="number" step="any" id="cfgLat" required>
+              </div>
+              <div class="form-group">
+                <label for="cfgLng">Longitud Base (GPS)</label>
+                <input type="number" step="any" id="cfgLng" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cfgCostPerKm">Costo por Kilómetro (S/ / Km)</label>
+                <input type="number" step="0.10" min="0.5" id="cfgCostPerKm" required>
+              </div>
+              <div class="form-group">
+                <label for="cfgMinDeliveryCost">Tarifa Mínima de Envío (S/)</label>
+                <input type="number" step="0.50" min="0" id="cfgMinDeliveryCost" required>
+              </div>
+              <div class="form-group">
+                <label for="cfgMaxDistanceKm">Radio Máximo de Cobertura (Km)</label>
+                <input type="number" step="1" min="1" id="cfgMaxDistanceKm" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cfgWhatsappNumber">WhatsApp del Restaurante (código país + número)</label>
+                <input type="text" id="cfgWhatsappNumber" required>
+              </div>
+              <div class="form-group">
+                <label for="cfgAdminPin">PIN de Acceso Interno (4 dígitos)</label>
+                <input type="text" maxlength="4" pattern="\d{4}" id="cfgAdminPin" required>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Guardar Configuración</button>
+          </form>
         </div>
       </div>
 
+      <!-- PESTAÑA 5: HORARIOS DE ATENCIÓN -->
+      <div class="admin-tab-pane" id="pane-hours">
+        <div class="admin-card-pane">
+          <h3>Control de Horarios y Disponibilidad</h3>
+          <p class="pane-subtitle">Bloquea automáticamente nuevos pedidos fuera de horario o activa el cierre temporal.</p>
+          <form id="hoursConfigForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cfgDeliveryOpen">Apertura Delivery (HH:MM)</label>
+                <input type="time" id="cfgDeliveryOpen" required>
+              </div>
+              <div class="form-group">
+                <label for="cfgDeliveryClose">Cierre Delivery (HH:MM)</label>
+                <input type="time" id="cfgDeliveryClose" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cfgPickupOpen">Apertura Salón / Recojo (HH:MM)</label>
+                <input type="time" id="cfgPickupOpen" required>
+              </div>
+              <div class="form-group">
+                <label for="cfgPickupClose">Cierre Salón / Recojo (HH:MM)</label>
+                <input type="time" id="cfgPickupClose" required>
+              </div>
+            </div>
+            <div class="form-group toggle-group">
+              <label class="switch-label">
+                <input type="checkbox" id="cfgForceClosed">
+                <span class="toggle-slider"></span>
+                <span class="toggle-text">Cerrar local temporalmente (Cierre de emergencia / Feriado)</span>
+              </label>
+            </div>
+            <button type="submit" class="btn-primary">Actualizar Horarios</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 6: RESERVAS -->
+      <div class="admin-tab-pane" id="pane-reservations">
+        <div class="admin-card-pane">
+          <div class="pane-header">
+            <h3>Reservas de Mesa Registradas</h3>
+          </div>
+          <div class="orders-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Cliente</th>
+                  <th>Teléfono</th>
+                  <th>Fecha / Hora</th>
+                  <th>Personas</th>
+                  <th>Ocasión &amp; Notas</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="reservationsTableBody">
+                <!-- Renderizado por app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- ============================================== -->
-    <!-- FOOTER ELEGANTE                                -->
+    <!-- FOOTER                                         -->
     <!-- ============================================== -->
     <footer class="main-footer">
       <div class="footer-grid">
         <div class="footer-brand-col">
           <div class="footer-logo">
-            <span class="fl-flame">🔥</span>
-            <span class="fl-text">VENDETTA</span>
+            <div class="logo-badge-frame footer-logo-frame">
+              <img src="assets/logo-vendetta.png" alt="Vendetta Logo" class="brand-logo-img">
+            </div>
+            <div class="footer-brand-titles">
+              <span class="fl-text">VENDETTA</span>
+              <span class="fl-sub">CARNES · PIZZAS · PARRILLAS</span>
+            </div>
           </div>
           <p class="footer-text">
-            Forno a legna, ingredientes de origen protegido y una entrega meticulosamente cronometrada en todo Lima Metropolitana.
+            Brasas encendidas, chancho al cilindro, parrillas generosas y pizzas artesanales para disfrutar en nuestra mesa o recibir en tu puerta.
           </p>
           <div class="footer-socials">
-            <a href="#" class="social-icon" aria-label="Instagram">📸</a>
-            <a href="#" class="social-icon" aria-label="Facebook">📘</a>
-            <a href="#" class="social-icon" aria-label="WhatsApp">💬</a>
+            <a href="#menu" class="social-icon" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+            <a href="#menu" class="social-icon" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+            <a href="#menu" class="social-icon" aria-label="WhatsApp"><i data-lucide="message-circle"></i></a>
           </div>
         </div>
         <div class="footer-col">
           <h4>Navegación</h4>
           <ul>
             <li><a href="#menu" data-view="menu">Nuestra Carta</a></li>
-            <li><a href="#reservas" data-view="reservas">Reservaciones</a></li>
-            <li><a href="#resenas" data-view="resenas">Experiencias y Reseñas</a></li>
-            <li><a href="#" id="footerAdminLink">Acceso Administración</a></li>
+            <li><a href="#reservas" data-view="reservas">Reservas de Mesa</a></li>
+            <li><a href="#resenas" data-view="resenas">Opiniones y Reseñas</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Ubicación & Contacto</h4>
-          <p>📍 Av. Conquistadores 780, San Isidro, Lima</p>
-          <p>📞 Central Delivery: (01) 489-3200</p>
-          <p>💬 WhatsApp Pedidos: +51 987 654 321</p>
-          <p>⏰ Martes a Domingo: 12:00m - 11:30pm</p>
+          <h4>Atención &amp; Pedidos</h4>
+          <p class="footer-contact-line"><i data-lucide="store"></i><span>Pedidos en Mesa (QR), Recojo y Delivery</span></p>
+          <p class="footer-contact-line"><i data-lucide="phone"></i><span>WhatsApp Central: +51 987 654 321</span></p>
+          <p class="footer-contact-line"><i data-lucide="clock"></i><span>Martes a Domingo: 12:00 PM - 11:30 PM</span></p>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 Vendetta Cucina Italiana. Todos los derechos reservados. Desarrollado con Vanilla JS & CSS3.</p>
+        <p>&copy; 2026 Vendetta — Carnes · Pizzas · Parrillas. Todos los derechos reservados.</p>
       </div>
     </footer>
 
   </div>
 
+  <!-- BOTÓN FLOTANTE DE SEGUIMIENTO DE PEDIDO ACTIVO -->
+  <button class="floating-track-btn hidden" id="floatingTrackOrderBtn" aria-label="Seguir mi pedido en vivo">
+    <span class="ftb-pulse"></span>
+    <i data-lucide="radar"></i>
+    <div class="ftb-text">
+      <span class="ftb-label">Seguir mi Pedido</span>
+      <span class="ftb-status" id="floatingTrackStatus">En revisión</span>
+    </div>
+  </button>
+
   <!-- ============================================== -->
-  <!-- MODAL DE OFERTAS & PROMOCIONES (AL INICIAR)    -->
+  <!-- MODAL DE PROMOCIÓN DESTACADA                   -->
   <!-- ============================================== -->
   <div class="modal-backdrop" id="offersModal">
     <div class="modal-dialog modal-promo">
-      <button class="modal-close-btn" id="closeOffersModal" aria-label="Cerrar ventana">&times;</button>
+      <button class="modal-close-btn" id="closeOffersModal" aria-label="Cerrar ventana">
+        <i data-lucide="x"></i>
+      </button>
       <div class="promo-modal-header">
-        <span class="promo-fire-badge">🔥 EXCLUSIVO HOY</span>
-        <h2>¡VENDETTA DAYS!</h2>
-        <p>Aprovecha nuestro festival de sabores al horno con despacho prioritario</p>
+        <span class="promo-fire-badge">
+          <i data-lucide="flame"></i>
+          <span>PROMO DEL DÍA</span>
+        </span>
+        <h2>VENDETTA NIGHTS</h2>
+        <p>Pide directo sin recargos de aplicaciones y disfruta de nuestras promos al carbón</p>
       </div>
       <div class="promo-modal-body">
         <div class="promo-visual">
-          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80" alt="Pizza Napolitana Artesanal" class="promo-img">
-          <div class="promo-percent-badge">-30% OFF</div>
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80" alt="Promo Pizza Vendetta" class="promo-img">
+          <div class="promo-percent-badge">COMBO ESPECIAL</div>
         </div>
         <div class="promo-details">
-          <h3>Gran Combo Trattoria D.O.P.</h3>
+          <h3>Promo Pizza Vendetta</h3>
           <p class="promo-desc">
-            Pizza Tartufo e Funghi Familiar + Fettuccine al Ragù di Ossobuco + 2 Tiramisú Clásicos de la Casa.
+            1 Pizza Grande a elección (Americana, Peperoni, Napolitana o Margarita) + porción de alitas crocantes + gaseosa grande.
           </p>
           <div class="promo-pricing">
-            <span class="old-p">S/ 115.00</span>
-            <span class="new-p">S/ 79.90</span>
+            <span class="old-p">S/ 62.00</span>
+            <span class="new-p">S/ 49.90</span>
           </div>
           <div class="promo-timer" id="promoCountdown">
-            <span>La promo expira en: </span>
+            <i data-lucide="clock"></i>
+            <span>Disponible hoy por: </span>
             <strong id="promoTimerText">04h 28m 15s</strong>
           </div>
           <button class="btn-primary btn-block" id="claimPromoModalBtn">
-            🍕 Agregar Promo al Carrito
+            <i data-lucide="shopping-bag"></i>
+            <span>Agregar Promo Pizza al Carrito</span>
           </button>
         </div>
       </div>
@@ -631,23 +731,19 @@
     <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
       <div class="cart-drawer-header">
         <div class="cd-title-group">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cd-icon">
-            <circle cx="9" cy="21" r="1"></circle>
-            <circle cx="20" cy="21" r="1"></circle>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-          </svg>
+          <i data-lucide="shopping-bag" class="cd-icon"></i>
           <h3>Tu Pedido</h3>
           <span class="cart-items-tag" id="drawerItemsCount">0 items</span>
         </div>
-        <button class="drawer-close-btn" id="closeCartDrawerBtn" aria-label="Cerrar carrito">&times;</button>
+        <button class="drawer-close-btn" id="closeCartDrawerBtn" aria-label="Cerrar carrito">
+          <i data-lucide="x"></i>
+        </button>
       </div>
 
-      <!-- Items del Carrito -->
       <div class="cart-items-container" id="cartItemsContainer">
-        <!-- Renderizado dinámicamente con JS -->
+        <!-- Renderizado dinámico -->
       </div>
 
-      <!-- Footer y Totales del Carrito -->
       <div class="cart-drawer-footer" id="cartDrawerFooter">
         <div class="cart-summary-lines">
           <div class="summary-line">
@@ -655,17 +751,17 @@
             <span id="cartSubtotalText">S/ 0.00</span>
           </div>
           <div class="summary-line estimated-delivery-line">
-            <span>Envío estimado</span>
-            <span id="cartEstimatedDeliveryText">Calculando en checkout</span>
+            <span>Entrega / Servicio</span>
+            <span id="cartEstimatedDeliveryText">Elige modalidad en checkout</span>
           </div>
           <div class="summary-line total-line">
-            <span>Total a Pagar</span>
+            <span>Total Estimado</span>
             <span class="summary-total" id="cartDrawerTotalText">S/ 0.00</span>
           </div>
         </div>
         <div class="cart-actions-group">
           <button class="btn-primary btn-block btn-checkout" id="btnGoToCheckout">
-            Proceder al Checkout & Envío
+            Continuar al Checkout
           </button>
           <button class="btn-text-danger" id="btnClearCart">Vaciar Carrito</button>
         </div>
@@ -674,101 +770,104 @@
   </div>
 
   <!-- ============================================== -->
-  <!-- MODAL DE CHECKOUT Y CÁLCULO DE HAVERSINE       -->
+  <!-- MODAL DE CHECKOUT (DELIVERY / RECOJO / MESA)   -->
   <!-- ============================================== -->
   <div class="modal-backdrop" id="checkoutModal">
     <div class="modal-dialog modal-checkout">
-      <button class="modal-close-btn" id="closeCheckoutModal" aria-label="Cerrar checkout">&times;</button>
+      <button class="modal-close-btn" id="closeCheckoutModal" aria-label="Cerrar checkout">
+        <i data-lucide="x"></i>
+      </button>
       <div class="checkout-header">
-        <span class="checkout-step-badge">PASO FINAL</span>
+        <span class="checkout-step-badge">CONFIRMAR COMANDA</span>
         <h2>Finalizar Pedido</h2>
-        <p>Completa tus datos para despachar tu orden con precisión.</p>
+        <p>Elige si deseas recibir por delivery, recoger en barra o pedir desde tu mesa.</p>
       </div>
 
       <div class="checkout-layout">
         <form class="checkout-form" id="checkoutForm">
           <!-- DATOS DEL CLIENTE -->
           <div class="checkout-section-group">
-            <h4 class="cs-title">1. Tus Datos de Contacto</h4>
+            <h4 class="cs-title">1. Tus Datos</h4>
             <div class="form-row">
               <div class="form-group">
-                <label for="orderName">Nombre y Apellidos</label>
+                <label for="orderName">Nombre del Cliente</label>
                 <input type="text" id="orderName" required placeholder="Ej: Marco Benavides">
               </div>
               <div class="form-group">
-                <label for="orderPhone">Teléfono de Contacto (WhatsApp)</label>
+                <label for="orderPhone">Teléfono / WhatsApp</label>
                 <input type="tel" id="orderPhone" required placeholder="Ej: 987654321">
               </div>
             </div>
           </div>
 
-          <!-- MÉTODO DE ENTREGA -->
+          <!-- MODALIDAD DE ENTREGA -->
           <div class="checkout-section-group">
-            <h4 class="cs-title">2. Modalidad de Entrega</h4>
-            <div class="fulfillment-selector">
+            <h4 class="cs-title">2. Modalidad del Pedido</h4>
+            <div class="fulfillment-selector fulfillment-three-cols">
               <label class="fulfillment-option active" id="optionDelivery">
                 <input type="radio" name="fulfillmentType" value="delivery" checked>
-                <span class="radio-icon">🛵</span>
-                <span class="radio-title">Delivery a Domicilio</span>
-                <span class="radio-desc">Cálculo en vivo por Km</span>
+                <span class="radio-icon"><i data-lucide="bike"></i></span>
+                <span class="radio-title">Delivery</span>
+                <span class="radio-desc">Envío calculado por Km</span>
               </label>
               <label class="fulfillment-option" id="optionPickup">
                 <input type="radio" name="fulfillmentType" value="pickup">
-                <span class="radio-icon">🥡</span>
+                <span class="radio-icon"><i data-lucide="shopping-bag"></i></span>
                 <span class="radio-title">Recojo en Local</span>
                 <span class="radio-desc">Sin costo de envío</span>
+              </label>
+              <label class="fulfillment-option" id="optionMesa">
+                <input type="radio" name="fulfillmentType" value="mesa">
+                <span class="radio-icon"><i data-lucide="utensils"></i></span>
+                <span class="radio-title">Pedir en Mesa</span>
+                <span class="radio-desc">Consumo en restaurante</span>
               </label>
             </div>
           </div>
 
-          <!-- DETALLES DE DELIVERY (GEOLOCALIZACIÓN Y HAVERSINE) -->
+          <!-- DETALLES DE DELIVERY -->
           <div class="checkout-section-group" id="deliveryDetailsBlock">
-            <h4 class="cs-title">3. Ubicación y Distancia de Envío</h4>
+            <h4 class="cs-title">3. Dirección y Distancia de Envío</h4>
             <div class="delivery-geo-box">
               <div class="geo-actions-row">
                 <button type="button" class="btn-geo" id="btnGeolocate">
-                  <span class="geo-icon">📍</span>
+                  <i data-lucide="map-pin"></i>
                   <span>Detectar Mi Ubicación Actual (GPS)</span>
                 </button>
-                <span class="geo-or">o selecciona distrito de referencia:</span>
+                <span class="geo-or">o selecciona una zona de referencia:</span>
                 <select id="districtPresetsSelect">
-                  <option value="">Seleccionar punto común...</option>
-                  <option value="-12.1215,-77.0305,Parque Kennedy, Miraflores">Miraflores (Parque Kennedy)</option>
-                  <option value="-12.0991,-77.0370,Av. Conquistadores, San Isidro">San Isidro (Cerca al local)</option>
-                  <option value="-12.1481,-77.0210,Barranco Centro">Barranco (Plaza de Armas)</option>
-                  <option value="-12.0864,-77.0512,Jesús María Centro">Jesús María (Residencial San Felipe)</option>
-                  <option value="-12.0898,-77.0051,San Borja Norte">San Borja (C.C. Chacarilla)</option>
-                  <option value="-12.0924,-76.9745,Surco - El Polo">Santiago de Surco (El Polo)</option>
-                  <option value="-12.0818,-77.0700,Magdalena del Mar">Magdalena del Mar</option>
-                  <option value="-12.0463,-77.0427,Centro de Lima">Centro de Lima (Plaza Mayor)</option>
+                  <option value="">Seleccionar zona...</option>
+                  <option value="-12.1215,-77.0305,Zona Centro / Parque Principal">Zona Centro / Parque Principal</option>
+                  <option value="-12.0991,-77.0370,Zona Norte / Alrededores">Zona Norte / Alrededores</option>
+                  <option value="-12.1481,-77.0210,Zona Sur">Zona Sur</option>
+                  <option value="-12.0864,-77.0512,Zona Oeste">Zona Oeste</option>
+                  <option value="-12.0898,-77.0051,Zona Este">Zona Este</option>
                 </select>
               </div>
 
-              <!-- Coordenadas capturadas -->
               <div class="coords-display-strip" id="coordsStrip">
-                <span class="strip-label">Coordenadas del Destino:</span>
+                <span class="strip-label">Coordenadas:</span>
                 <span class="strip-coords" id="coordsValue">Lat: -12.1215, Lng: -77.0305</span>
-                <span class="strip-badge-status" id="geoAccuracyBadge">Preset asignado</span>
+                <span class="strip-badge-status" id="geoAccuracyBadge">Zona asignada</span>
               </div>
 
               <div class="form-group">
-                <label for="orderAddress">Dirección exacta y número / dpto</label>
-                <input type="text" id="orderAddress" required placeholder="Ej: Calle Las Begonias 441, Dpto 502">
+                <label for="orderAddress">Dirección exacta</label>
+                <input type="text" id="orderAddress" required placeholder="Ej: Av. Principal 441, Urb. Las Flores">
               </div>
 
               <div class="form-group">
-                <label for="orderReference">Referencia para el repartidor (Opcional)</label>
-                <input type="text" id="orderReference" placeholder="Ej: Portón de madera frente al parque, timbre 5B">
+                <label for="orderReference">Referencia (Opcional)</label>
+                <input type="text" id="orderReference" placeholder="Ej: Casa de dos pisos frente al parque">
               </div>
 
-              <!-- Tarjeta de Cálculo Haversine en Tiempo Real -->
               <div class="haversine-calc-card">
                 <div class="hc-row">
-                  <span>Punto de Origen:</span>
-                  <strong id="hcOriginText">San Isidro Base</strong>
+                  <span>Local de Origen:</span>
+                  <strong id="hcOriginText">Vendetta Local Principal</strong>
                 </div>
                 <div class="hc-row">
-                  <span>Distancia en Línea Recta (Haversine):</span>
+                  <span>Distancia Calculada (Haversine):</span>
                   <strong class="text-gold" id="hcDistanceText">2.8 km</strong>
                 </div>
                 <div class="hc-row">
@@ -776,22 +875,56 @@
                   <span id="hcRateText">S/ 2.50 / km</span>
                 </div>
                 <div class="hc-row hc-total-row">
-                  <span>Costo Final de Envío:</span>
+                  <span>Costo de Envío:</span>
                   <strong class="text-gradient-bold" id="hcCostText">S/ 7.00</strong>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- DETALLES DE RECOJO EN TIENDA -->
+          <!-- DETALLES DE RECOJO EN LOCAL -->
           <div class="checkout-section-group hidden" id="pickupDetailsBlock">
-            <h4 class="cs-title">3. Punto de Recojo</h4>
+            <h4 class="cs-title">3. Recojo en Barra</h4>
             <div class="pickup-info-box">
-              <div class="pib-icon">🏪</div>
+              <div class="pib-icon"><i data-lucide="store"></i></div>
               <div class="pib-text">
-                <strong>Vendetta Ristorante & Forno</strong>
-                <p>Av. Conquistadores 780, San Isidro, Lima</p>
-                <p class="pib-time">Tu pedido estará listo en aproximadamente 25 a 30 minutos.</p>
+                <strong id="pickupStoreName">Vendetta — Carnes · Pizzas · Parrillas</strong>
+                <p id="pickupStoreAddress">Retiro directo en nuestra barra de despacho sin costo adicional.</p>
+                <p class="pib-time">Te notificaremos en vivo cuando tu pedido esté listo para recoger.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- DETALLES PRESENCIAL EN MESA -->
+          <div class="checkout-section-group hidden" id="mesaDetailsBlock">
+            <h4 class="cs-title">3. Consumo Presencial en Mesa</h4>
+            <div class="mesa-selector-card">
+              <div class="form-group">
+                <label for="orderTableNumber">Número de Mesa (Obligatorio)</label>
+                <select id="orderTableNumber">
+                  <option value="">Selecciona tu número de mesa...</option>
+                  <option value="1">Mesa 1</option>
+                  <option value="2">Mesa 2</option>
+                  <option value="3">Mesa 3</option>
+                  <option value="4">Mesa 4</option>
+                  <option value="5">Mesa 5</option>
+                  <option value="6">Mesa 6</option>
+                  <option value="7">Mesa 7</option>
+                  <option value="8">Mesa 8</option>
+                  <option value="9">Mesa 9</option>
+                  <option value="10">Mesa 10</option>
+                  <option value="11">Mesa 11</option>
+                  <option value="12">Mesa 12</option>
+                  <option value="13">Mesa 13</option>
+                  <option value="14">Mesa 14</option>
+                  <option value="15">Mesa 15</option>
+                  <option value="16">Mesa 16</option>
+                  <option value="17">Mesa 17</option>
+                  <option value="18">Mesa 18</option>
+                  <option value="19">Mesa 19</option>
+                  <option value="20">Mesa 20</option>
+                </select>
+                <span class="field-hint">Tu orden irá directo a Caja y Cocina para servirla en tu mesa. Sin costo de envío.</span>
               </div>
             </div>
           </div>
@@ -802,38 +935,35 @@
             <div class="payment-methods-grid">
               <label class="pm-option active">
                 <input type="radio" name="paymentMethod" value="yape" checked>
-                <span class="pm-badge">📱 Yape / Plin</span>
+                <span class="pm-badge"><i data-lucide="smartphone"></i> Yape / Plin</span>
               </label>
               <label class="pm-option">
                 <input type="radio" name="paymentMethod" value="tarjeta">
-                <span class="pm-badge">💳 POS contra entrega</span>
+                <span class="pm-badge"><i data-lucide="credit-card"></i> Tarjeta / POS</span>
               </label>
               <label class="pm-option">
                 <input type="radio" name="paymentMethod" value="efectivo">
-                <span class="pm-badge">💵 Efectivo</span>
+                <span class="pm-badge"><i data-lucide="banknote"></i> Efectivo</span>
               </label>
             </div>
           </div>
 
           <!-- NOTAS EXTRA -->
           <div class="form-group">
-            <label for="orderNotes">Instrucciones culinarias adicionales</label>
-            <input type="text" id="orderNotes" placeholder="Ej: Sin orégano, enviar servilletas extra, etc.">
+            <label for="orderNotes">Indicaciones para cocina (Opcional)</label>
+            <input type="text" id="orderNotes" placeholder="Ej: Término de carne, sin ají, cremas aparte...">
           </div>
 
-          <!-- BOTÓN DE CONFIRMACIÓN -->
           <button type="submit" class="btn-primary btn-block btn-lg" id="btnSubmitOrder">
             Confirmar y Enviar Pedido
           </button>
         </form>
 
-        <!-- RESUMEN LATERAL DEL CHECKOUT -->
+        <!-- RESUMEN LATERAL -->
         <div class="checkout-sidebar">
           <div class="cs-card">
-            <h3>Resumen de Compra</h3>
-            <div class="cs-items-list" id="checkoutItemsList">
-              <!-- Renderizado de items -->
-            </div>
+            <h3>Resumen de Orden</h3>
+            <div class="cs-items-list" id="checkoutItemsList"></div>
             <div class="cs-breakdown">
               <div class="cs-b-line">
                 <span>Subtotal Platos</span>
@@ -849,7 +979,8 @@
               </div>
             </div>
             <div class="cs-guarantee">
-              <span>🔒 Transacción Segura y Garantía Vendetta</span>
+              <i data-lucide="shield-check"></i>
+              <span>Pedido directo en Vendetta sin recargos externos</span>
             </div>
           </div>
         </div>
@@ -862,43 +993,121 @@
   <!-- ============================================== -->
   <div class="modal-backdrop" id="receiptModal">
     <div class="modal-dialog modal-receipt">
-      <div class="receipt-success-icon">🎉</div>
-      <h2>¡Pedido Registrado con Éxito!</h2>
-      <p class="receipt-sub">Nuestra cocina ya ha recibido tu comanda y ha encendido los fuegos.</p>
-      
-      <div class="receipt-card" id="receiptCardContent">
-        <!-- Contenido generado por app.js -->
+      <div class="receipt-success-icon">
+        <i data-lucide="check-circle-2"></i>
       </div>
+      <h2>Pedido Enviado a Caja</h2>
+      <p class="receipt-sub">Tu orden fue registrada y está siendo revisada para pasar a nuestras brasas.</p>
+
+      <div class="receipt-card" id="receiptCardContent"></div>
 
       <div class="receipt-actions">
-        <button class="btn-whatsapp" id="btnSendWhatsAppReceipt">
-          <span>📲 Enviar Comanda a WhatsApp del Restaurante</span>
+        <button class="btn-primary btn-block" id="btnOpenLiveTrackingFromReceipt">
+          <i data-lucide="radar"></i>
+          <span>Seguir mi Pedido en Vivo</span>
+        </button>
+        <button class="btn-whatsapp btn-block" id="btnSendWhatsAppReceipt">
+          <i data-lucide="message-circle"></i>
+          <span>Enviar Comanda por WhatsApp</span>
         </button>
         <button class="btn-outline btn-block" id="btnCloseReceiptBtn">
-          Cerrar y Volver a la Carta
+          Volver a la Carta
         </button>
       </div>
     </div>
   </div>
 
   <!-- ============================================== -->
-  <!-- MODAL DE ACCESO ADMINISTRATIVO (PIN SIMPLE)    -->
+  <!-- MODAL DE SEGUIMIENTO EN VIVO DEL PEDIDO        -->
+  <!-- ============================================== -->
+  <div class="modal-backdrop" id="trackingModal">
+    <div class="modal-dialog modal-tracking">
+      <button class="modal-close-btn" id="closeTrackingModal" aria-label="Cerrar seguimiento">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="tracking-header">
+        <span class="checkout-step-badge">SEGUIMIENTO EN TIEMPO REAL</span>
+        <h2 id="trackingOrderTitle">Pedido #VDT-0000</h2>
+        <p id="trackingOrderMeta">Modalidad y detalles del pedido</p>
+      </div>
+
+      <div class="tracking-status-banner" id="trackingStatusBanner">
+        <div class="tsb-icon" id="trackingMainIcon">
+          <i data-lucide="clock"></i>
+        </div>
+        <div>
+          <h3 id="trackingHeadline">Pedido enviado</h3>
+          <p id="trackingSubheadline">Estamos revisando tu pedido en caja</p>
+        </div>
+      </div>
+
+      <!-- Barra de Progreso Paso a Paso -->
+      <div class="tracking-stepper" id="trackingStepper">
+        <div class="track-step" data-step="1">
+          <div class="ts-circle"><i data-lucide="receipt"></i></div>
+          <div class="ts-content">
+            <strong>1. Pedido enviado</strong>
+            <span>Estamos revisando tu pedido en caja</span>
+          </div>
+        </div>
+        <div class="track-step" data-step="2">
+          <div class="ts-circle"><i data-lucide="flame"></i></div>
+          <div class="ts-content">
+            <strong>2. En cocina</strong>
+            <span>Nuestros parrilleros están preparando tu pedido</span>
+          </div>
+        </div>
+        <div class="track-step" data-step="3">
+          <div class="ts-circle"><i data-lucide="package-check"></i></div>
+          <div class="ts-content">
+            <strong>3. Listo para entrega</strong>
+            <span id="trackStep3Copy">Tu pedido está listo</span>
+          </div>
+        </div>
+        <div class="track-step" data-step="4">
+          <div class="ts-circle"><i data-lucide="check-check"></i></div>
+          <div class="ts-content">
+            <strong>4. Entregado</strong>
+            <span>Buen provecho</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tracking-order-summary" id="trackingOrderSummary">
+        <!-- Items del pedido activo -->
+      </div>
+
+      <div class="tracking-footer-actions">
+        <button class="btn-outline btn-sm hidden" id="btnDismissTracking">Finalizar Seguimiento</button>
+        <button class="btn-primary btn-sm" id="btnRefreshTracking">
+          <i data-lucide="refresh-cw"></i>
+          <span>Actualizar Estado</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL DE ACCESO INTERNO SECRETO (PIN)          -->
   <!-- ============================================== -->
   <div class="modal-backdrop" id="adminPinModal">
     <div class="modal-dialog modal-pin">
-      <button class="modal-close-btn" id="closePinModal" aria-label="Cerrar modal PIN">&times;</button>
+      <button class="modal-close-btn" id="closePinModal" aria-label="Cerrar modal PIN">
+        <i data-lucide="x"></i>
+      </button>
       <div class="pin-modal-header">
-        <div class="pin-lock-icon">🔒</div>
-        <h3>Panel Administrador</h3>
-        <p>Ingresa el PIN de seguridad de 4 dígitos para acceder al sistema.</p>
+        <div class="pin-lock-icon">
+          <i data-lucide="lock"></i>
+        </div>
+        <h3>Acceso Operativo Interno</h3>
+        <p>Ingresa el PIN de 4 dígitos para acceder a Caja, Cocina y Administración.</p>
       </div>
       <form id="adminPinForm">
         <div class="pin-inputs-row">
-          <input type="password" maxlength="4" id="adminPinInput" class="pin-input" placeholder="••••" required autofocus autocomplete="off">
+          <input type="password" maxlength="4" id="adminPinInput" class="pin-input" placeholder="••••" required autocomplete="off">
         </div>
-        <p class="pin-hint">PIN por defecto: <strong>1234</strong></p>
         <div class="pin-error-msg hidden" id="pinErrorMsg">PIN incorrecto. Intenta de nuevo.</div>
-        <button type="submit" class="btn-primary btn-block">Ingresar al Panel</button>
+        <button type="submit" class="btn-primary btn-block">Ingresar al Sistema</button>
       </form>
     </div>
   </div>
@@ -908,43 +1117,54 @@
   <!-- ============================================== -->
   <div class="modal-backdrop" id="productModal">
     <div class="modal-dialog modal-product-edit">
-      <button class="modal-close-btn" id="closeProductModal">&times;</button>
+      <button class="modal-close-btn" id="closeProductModal" aria-label="Cerrar editor">
+        <i data-lucide="x"></i>
+      </button>
       <h3 id="productModalTitle">Agregar Plato a la Carta</h3>
       <form id="adminProductForm">
         <input type="hidden" id="editProductId">
         <div class="form-row">
           <div class="form-group">
             <label for="pName">Nombre del Plato</label>
-            <input type="text" id="pName" required placeholder="Ej: Pizza Quattro Formaggi">
+            <input type="text" id="pName" required placeholder="Ej: Parrilla Grande">
           </div>
           <div class="form-group">
             <label for="pCategory">Categoría</label>
             <select id="pCategory" required>
+              <option value="promociones">Promociones</option>
+              <option value="parrillas">Parrillas Especiales &amp; BBQ</option>
+              <option value="chancho">Chancho al Palo, Cilindro &amp; BBQ</option>
               <option value="pizzas">Pizzas Artesanales</option>
-              <option value="pastas">Pastas & Risottos</option>
-              <option value="cortes">Cortes al Horno</option>
-              <option value="entradas">Antipasti & Entradas</option>
-              <option value="postres">Postres Italianos</option>
-              <option value="bebidas">Bebidas & Vinos</option>
+              <option value="pollos_alitas">Pollos, Grill Chicken &amp; Alitas</option>
+              <option value="combos">Combos &amp; Mixtos</option>
+              <option value="hamburguesas">Hamburguesas &amp; Whoppers</option>
+              <option value="ceviche">Ceviches &amp; Marinos</option>
+              <option value="piqueos_entradas">Piqueos &amp; Entradas</option>
+              <option value="bebidas_tragos">Tragos, Bebidas &amp; Guarniciones</option>
             </select>
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label for="pPrice">Precio en Soles (S/)</label>
-            <input type="number" step="0.50" min="1" id="pPrice" required placeholder="42.00">
+            <label for="pPrice">Precio Base en Soles (S/)</label>
+            <input type="number" step="0.10" min="1" id="pPrice" required placeholder="35.00">
           </div>
           <div class="form-group">
-            <label for="pTag">Etiqueta Especial (Opcional)</label>
-            <input type="text" id="pTag" placeholder="Ej: Chef's Pick, Picante, D.O.P.">
+            <label for="pTag">Etiqueta (Opcional)</label>
+            <input type="text" id="pTag" placeholder="Ej: Especialidad, Para Compartir">
           </div>
+        </div>
+        <div class="form-group">
+          <label for="pVariantsInput">Variantes (Opcional — formato: Nombre:Precio, separados por coma)</label>
+          <input type="text" id="pVariantsInput" placeholder="Ej: Personal:19.00, Grande:30.00, Familiar:45.00">
+          <span class="field-hint">Si agregas variantes, el selector aparecerá en la carta y usará esos precios.</span>
         </div>
         <div class="form-group">
           <label for="pDesc">Descripción de Ingredientes</label>
-          <textarea id="pDesc" rows="2" required placeholder="Masa madre 72h, salsa de tomate San Marzano, mozzarella fior di latte..."></textarea>
+          <textarea id="pDesc" rows="2" required placeholder="Ingredientes y guarniciones del plato..."></textarea>
         </div>
         <div class="form-group">
-          <label for="pImage">URL de Imagen (Unsplash u otra)</label>
+          <label for="pImage">URL de Imagen</label>
           <input type="url" id="pImage" required placeholder="https://images.unsplash.com/...">
         </div>
         <button type="submit" class="btn-primary btn-block" id="btnSaveProduct">Guardar Plato</button>
