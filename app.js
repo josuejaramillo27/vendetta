@@ -12,14 +12,13 @@
   // 1. CLAVES DE PERSISTENCIA EN LOCALSTORAGE
   // --------------------------------------------------------------------------
   const STORAGE_KEYS = {
-    CONFIG: 'vendetta_config_v2',
-    PRODUCTS: 'vendetta_products_v2',
-    ORDERS: 'vendetta_orders_v2',
-    RESERVATIONS: 'vendetta_reservations_v2',
-    REVIEWS: 'vendetta_reviews_v2',
-    CART: 'vendetta_cart_v2',
-    ACTIVE_ORDER_ID: 'vendetta_active_order_id_v2',
-    PROMO_SHOWN: 'vendetta_promo_viewed_v2'
+    CONFIG: 'vendetta_config_v3',
+    PRODUCTS: 'vendetta_products_v3',
+    ORDERS: 'vendetta_orders_v3',
+    RESERVATIONS: 'vendetta_reservations_v3',
+    REVIEWS: 'vendetta_reviews_v3',
+    CART: 'vendetta_cart_v3',
+    ACTIVE_ORDER_ID: 'vendetta_active_order_id_v3'
   };
 
   // --------------------------------------------------------------------------
@@ -348,93 +347,11 @@
     makeProduct('p-115', 'Arroz Chaufa (Guarnición)', 'bebidas_tragos', 15.00, 'Porción generosa de arroz chaufa al estilo Vendetta.', CATEGORY_IMAGES.guarniciones, { tag: 'Guarnición' })
   ];
 
-  const DEFAULT_REVIEWS = [
-    {
-      id: 'rev-1',
-      author: 'Carlos Mendoza',
-      rating: 5,
-      type: 'local',
-      productName: null,
-      comment: 'El ambiente nocturno es increíble y pedir directo desde la mesa fue rapidísimo. El chancho al cilindro salió súper crocante.',
-      date: 'Ayer'
-    },
-    {
-      id: 'rev-2',
-      author: 'Valeria Paredes',
-      rating: 5,
-      type: 'delivery',
-      productName: null,
-      comment: 'Pedimos una Parrilla Familiar y Pizza Peperoni. Llegó caliente y pudimos ver en vivo cuando pasó a cocina y cuando salió.',
-      date: 'Hace 2 días'
-    },
-    {
-      id: 'rev-3',
-      author: 'Rodrigo Castillo',
-      rating: 5,
-      type: 'producto',
-      productName: 'Parrilla Power',
-      comment: 'La Parrilla Power con sangría de litro es brutal para compartir. Excelente punto de las mollejitas y anticuchos.',
-      date: 'Hace 5 días'
-    }
-  ];
+  const DEFAULT_REVIEWS = [];
 
-  const DEFAULT_ORDERS = [
-    {
-      id: 'VDT-4102',
-      date: '2026-11-30 20:15',
-      customerName: 'Lucía Fernández',
-      customerPhone: '984512390',
-      fulfillmentType: 'mesa',
-      tableNumber: '5',
-      address: 'Mesa 5 (Salón)',
-      coords: null,
-      distanceKm: 0,
-      deliveryCost: 0,
-      subtotal: 64.90,
-      total: 64.90,
-      paymentMethod: 'yape',
-      notes: 'Sangría bien helada por favor',
-      status: 'en_cocina',
-      items: [
-        { cartKey: 'p-2', id: 'p-2', name: 'Parrilla Power', variant: null, price: 64.90, qty: 1 }
-      ]
-    },
-    {
-      id: 'VDT-4103',
-      date: '2026-11-30 20:32',
-      customerName: 'Diego Palacios',
-      customerPhone: '940192837',
-      fulfillmentType: 'delivery',
-      tableNumber: null,
-      address: 'Av. Principal 380',
-      coords: { lat: -12.1228, lng: -77.0315 },
-      distanceKm: 2.8,
-      deliveryCost: 7.00,
-      subtotal: 53.00,
-      total: 60.00,
-      paymentMethod: 'yape',
-      notes: 'Enviar ají de la casa extra',
-      status: 'enviado',
-      items: [
-        { cartKey: 'p-15__Grande', id: 'p-15', name: 'Pizza Americana', variant: 'Grande', price: 30.00, qty: 1 },
-        { cartKey: 'p-35', id: 'p-35', name: 'Alitas Acevichadas', variant: null, price: 23.00, qty: 1 }
-      ]
-    }
-  ];
+  const DEFAULT_ORDERS = [];
 
-  const DEFAULT_RESERVATIONS = [
-    {
-      id: 'RES-741',
-      nombre: 'Andrés Vargas',
-      telefono: '998877665',
-      fecha: '2026-12-05',
-      hora: '20:00',
-      personas: '6',
-      ocasion: 'Cumpleaños',
-      notas: 'Mesa amplia cerca a la barra',
-      estado: 'confirmada'
-    }
-  ];
+  const DEFAULT_RESERVATIONS = [];
 
   // --------------------------------------------------------------------------
   // 4. ESTADO GLOBAL
@@ -524,9 +441,6 @@
   }
 
   function getModalityLabel(order) {
-    if (order.fulfillmentType === 'mesa') {
-      return `MESA #${order.tableNumber || '?'}`;
-    }
     if (order.fulfillmentType === 'pickup') {
       return 'RECOJO EN LOCAL';
     }
@@ -541,9 +455,7 @@
         label: 'Listo para entrega',
         desc: order.fulfillmentType === 'delivery'
           ? 'Tu pedido está listo esperando al repartidor'
-          : order.fulfillmentType === 'mesa'
-            ? 'Tu pedido está listo y saliendo hacia tu mesa'
-            : 'Tu pedido está listo para recoger',
+          : 'Tu pedido está listo para recoger',
         badgeClass: 'status-listo'
       },
       en_camino: { label: 'En camino', desc: 'Tu pedido ya salió del local y va en camino', badgeClass: 'status-en_camino' },
@@ -601,9 +513,7 @@
     if (cartEstDeliveryEl) {
       cartEstDeliveryEl.textContent = state.fulfillmentMode === 'delivery'
         ? `Desde ${formatMoney(state.calculatedDeliveryCost)}`
-        : state.fulfillmentMode === 'mesa'
-          ? 'Servicio en Mesa (S/ 0.00)'
-          : 'Gratis (Recojo)';
+        : 'Gratis (Recojo)';
     }
 
     renderCheckoutSummary();
@@ -717,6 +627,7 @@
     updateCartHeaderBadge();
 
     if (delta > 0) {
+      triggerCartAddedFeedback();
       const labelText = variantLabel ? `${product.name} (${variantLabel})` : product.name;
       showToast(`Agregaste "${labelText}" al pedido`, 'success');
     }
@@ -733,6 +644,9 @@
     renderCartDrawer();
     renderMenuProducts();
     updateCartHeaderBadge();
+    if (delta > 0) {
+      triggerCartAddedFeedback();
+    }
   }
 
   function clearCart() {
@@ -749,13 +663,47 @@
     return state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
   }
 
+  function triggerCartAddedFeedback() {
+    const openCartBtn = document.getElementById('openCartBtn');
+    const badge = document.getElementById('cartBadgeCount');
+    const mobileBarBtn = document.getElementById('mobileCartBarBtn');
+
+    if (openCartBtn) {
+      openCartBtn.classList.remove('cart-pulse-animate');
+      void openCartBtn.offsetWidth;
+      openCartBtn.classList.add('cart-pulse-animate');
+    }
+    if (badge) {
+      badge.classList.remove('badge-pop-animate');
+      void badge.offsetWidth;
+      badge.classList.add('badge-pop-animate');
+    }
+    if (mobileBarBtn) {
+      mobileBarBtn.classList.remove('pulse-update');
+      void mobileBarBtn.offsetWidth;
+      mobileBarBtn.classList.add('pulse-update');
+    }
+  }
+
   function updateCartHeaderBadge() {
     const badge = document.getElementById('cartBadgeCount');
     const preview = document.getElementById('cartTotalPreview');
+    const mobileBar = document.getElementById('mobileCartBar');
+    const mobileLabel = document.getElementById('mobileCartBarLabel');
+    const mobileTotal = document.getElementById('mobileCartBarTotal');
+
     const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
     const subtotal = calculateCartSubtotal();
     if (badge) badge.textContent = totalQty;
     if (preview) preview.textContent = formatMoney(subtotal);
+
+    if (mobileBar) {
+      const hasItems = totalQty > 0 && state.currentView !== 'admin';
+      mobileBar.classList.toggle('hidden', !hasItems);
+      document.body.classList.toggle('has-mobile-cart-bar', hasItems);
+      if (mobileLabel) mobileLabel.textContent = `Ver mi pedido (${totalQty})`;
+      if (mobileTotal) mobileTotal.textContent = formatMoney(subtotal);
+    }
   }
 
   function renderCartDrawer() {
@@ -944,46 +892,31 @@
   }
 
   // --------------------------------------------------------------------------
-  // 9. CHECKOUT (DELIVERY / RECOJO / PRESENCIAL EN MESA)
+  // 9. CHECKOUT (SOLO DELIVERY Y RECOJO EN LOCAL)
   // --------------------------------------------------------------------------
   function setFulfillmentMode(mode) {
-    state.fulfillmentMode = mode;
+    state.fulfillmentMode = mode === 'pickup' ? 'pickup' : 'delivery';
 
     const optDelivery = document.getElementById('optionDelivery');
     const optPickup = document.getElementById('optionPickup');
-    const optMesa = document.getElementById('optionMesa');
-
     const deliveryBlock = document.getElementById('deliveryDetailsBlock');
     const pickupBlock = document.getElementById('pickupDetailsBlock');
-    const mesaBlock = document.getElementById('mesaDetailsBlock');
-
     const addressInput = document.getElementById('orderAddress');
-    const tableSelect = document.getElementById('orderTableNumber');
 
-    [optDelivery, optPickup, optMesa].forEach(el => {
-      if (el) el.classList.remove('active');
-    });
-
-    if (mode === 'delivery' && optDelivery) {
-      optDelivery.classList.add('active');
+    if (optDelivery) {
+      optDelivery.classList.toggle('active', state.fulfillmentMode === 'delivery');
       const r = optDelivery.querySelector('input');
-      if (r) r.checked = true;
-    } else if (mode === 'pickup' && optPickup) {
-      optPickup.classList.add('active');
+      if (r) r.checked = (state.fulfillmentMode === 'delivery');
+    }
+    if (optPickup) {
+      optPickup.classList.toggle('active', state.fulfillmentMode === 'pickup');
       const r = optPickup.querySelector('input');
-      if (r) r.checked = true;
-    } else if (mode === 'mesa' && optMesa) {
-      optMesa.classList.add('active');
-      const r = optMesa.querySelector('input');
-      if (r) r.checked = true;
+      if (r) r.checked = (state.fulfillmentMode === 'pickup');
     }
 
-    if (deliveryBlock) deliveryBlock.classList.toggle('hidden', mode !== 'delivery');
-    if (pickupBlock) pickupBlock.classList.toggle('hidden', mode !== 'pickup');
-    if (mesaBlock) mesaBlock.classList.toggle('hidden', mode !== 'mesa');
-
-    if (addressInput) addressInput.required = (mode === 'delivery');
-    if (tableSelect) tableSelect.required = (mode === 'mesa');
+    if (deliveryBlock) deliveryBlock.classList.toggle('hidden', state.fulfillmentMode !== 'delivery');
+    if (pickupBlock) pickupBlock.classList.toggle('hidden', state.fulfillmentMode !== 'pickup');
+    if (addressInput) addressInput.required = (state.fulfillmentMode === 'delivery');
 
     updateDeliveryCostCalculation();
   }
@@ -1056,7 +989,6 @@
     const phone = document.getElementById('orderPhone').value.trim();
     const reference = document.getElementById('orderReference') ? document.getElementById('orderReference').value.trim() : '';
     const notes = document.getElementById('orderNotes') ? document.getElementById('orderNotes').value.trim() : '';
-    const tableNumber = document.getElementById('orderTableNumber') ? document.getElementById('orderTableNumber').value.trim() : '';
 
     let address = '';
     if (state.fulfillmentMode === 'delivery') {
@@ -1069,12 +1001,6 @@
         showToast(`Tu ubicación excede el radio máximo de cobertura (${state.config.maxDistanceKm} km).`, 'danger');
         return;
       }
-    } else if (state.fulfillmentMode === 'mesa') {
-      if (!tableNumber) {
-        showToast('Selecciona tu número de mesa.', 'danger');
-        return;
-      }
-      address = `Mesa ${tableNumber} (Consumo en Local)`;
     } else {
       address = `Recojo en Local (${state.config.restaurantAddress})`;
     }
@@ -1098,7 +1024,6 @@
       customerName: name,
       customerPhone: phone,
       fulfillmentType: state.fulfillmentMode,
-      tableNumber: state.fulfillmentMode === 'mesa' ? tableNumber : null,
       address: address + (state.fulfillmentMode === 'delivery' && reference ? ` (Ref: ${reference})` : ''),
       coords: state.fulfillmentMode === 'delivery' ? { ...state.clientCoords } : null,
       distanceKm: state.fulfillmentMode === 'delivery' ? state.calculatedDistanceKm : 0,
@@ -1141,9 +1066,7 @@
 
     const modalityText = order.fulfillmentType === 'delivery'
       ? `Delivery (${order.distanceKm} km)`
-      : order.fulfillmentType === 'mesa'
-        ? `Presencial en Mesa ${order.tableNumber}`
-        : 'Recojo en Local';
+      : 'Recojo en Local';
 
     cardContent.innerHTML = `
       <div class="rc-header-row">
@@ -1251,13 +1174,17 @@
     if (headlineEl) headlineEl.textContent = info.label;
     if (subheadlineEl) subheadlineEl.textContent = info.desc;
 
+    const step3TitleEl = document.getElementById('trackStep3Title');
+    if (step3TitleEl) {
+      step3TitleEl.textContent = order.fulfillmentType === 'delivery'
+        ? '3. Salió del local / En camino'
+        : '3. Listo para recoger';
+    }
     if (step3CopyEl) {
       if (order.fulfillmentType === 'delivery') {
         step3CopyEl.textContent = order.status === 'en_camino'
           ? 'Tu pedido ya salió del local y va en camino'
           : 'Tu pedido está listo y saliendo a reparto';
-      } else if (order.fulfillmentType === 'mesa') {
-        step3CopyEl.textContent = 'Tu pedido está listo y saliendo hacia tu mesa';
       } else {
         step3CopyEl.textContent = 'Tu pedido está listo para recoger';
       }
@@ -1515,21 +1442,33 @@
     const total = state.reviews.length;
     const avg = total > 0
       ? (state.reviews.reduce((acc, r) => acc + r.rating, 0) / total).toFixed(1)
-      : '5.0';
+      : '0.0';
 
     if (avgScoreEl) avgScoreEl.textContent = avg;
     if (avgStarsEl) {
       const rounded = Math.round(Number(avg));
-      avgStarsEl.innerHTML = Array.from({ length: rounded }, () => '<i data-lucide="star" style="fill:var(--color-gold);"></i>').join('');
+      avgStarsEl.innerHTML = total > 0
+        ? Array.from({ length: rounded }, () => '<i data-lucide="star" style="fill:var(--color-gold);"></i>').join('')
+        : Array.from({ length: 5 }, () => '<i data-lucide="star" style="opacity:0.25;"></i>').join('');
     }
-    if (totalCountEl) totalCountEl.textContent = `Basado en ${total} opiniones verificadas`;
+    if (totalCountEl) {
+      totalCountEl.textContent = total > 0
+        ? `Basado en ${total} ${total === 1 ? 'reseña real' : 'reseñas reales'}`
+        : 'Sin reseñas aún';
+    }
 
     const filtered = state.selectedReviewFilter === 'all'
       ? state.reviews
       : state.reviews.filter(r => r.type === state.selectedReviewFilter);
 
     if (filtered.length === 0) {
-      feed.innerHTML = '<div style="text-align:center; padding:2rem; color:var(--text-muted);">No hay reseñas en esta categoría aún.</div>';
+      feed.innerHTML = `
+        <div class="empty-state-box">
+          <div class="empty-state-icon"><i data-lucide="message-square-plus"></i></div>
+          <h4>${total === 0 ? 'Aún no hay reseñas publicadas' : 'Sin reseñas en esta categoría'}</h4>
+          <p>Sé el primero en compartir tu opinión sobre nuestros platos o servicio.</p>
+        </div>
+      `;
       refreshIcons();
       return;
     }
@@ -1784,6 +1723,7 @@
     if (clientView) clientView.classList.add('hidden');
     if (adminView) adminView.classList.remove('hidden');
 
+    updateCartHeaderBadge();
     renderAdminDashboard();
     populateAdminFormInputs();
   }
@@ -1799,6 +1739,7 @@
       btn.classList.toggle('active', btn.dataset.view === 'menu');
     });
     toggleClientSections('menu');
+    updateCartHeaderBadge();
   }
 
   function populateAdminFormInputs() {
@@ -1829,16 +1770,21 @@
     const totalIncome = state.orders.reduce((sum, o) => sum + (o.status !== 'cancelado' ? o.total : 0), 0);
     const kitchenCount = state.orders.filter(o => o.status === 'en_cocina').length;
     const pendingCajaCount = state.orders.filter(o => o.status === 'enviado' || o.status === 'listo').length;
+    const avgRating = state.reviews.length > 0
+      ? (state.reviews.reduce((acc, r) => acc + r.rating, 0) / state.reviews.length).toFixed(1)
+      : '0.0';
 
     const miEl = document.getElementById('metricTotalIncome');
     const mkEl = document.getElementById('metricKitchenOrders');
     const moEl = document.getElementById('metricTotalOrders');
     const mrEl = document.getElementById('metricTotalReservations');
+    const maEl = document.getElementById('metricAvgRating');
 
     if (miEl) miEl.textContent = formatMoney(totalIncome);
     if (mkEl) mkEl.textContent = kitchenCount;
     if (moEl) moEl.textContent = state.orders.length;
     if (mrEl) mrEl.textContent = state.reservations.length;
+    if (maEl) maEl.textContent = avgRating;
 
     const badgeCaja = document.getElementById('badgeCajaCount');
     const badgeCocina = document.getElementById('badgeCocinaCount');
@@ -1870,18 +1816,27 @@
     }
 
     if (filtered.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:2rem;">No hay pedidos en esta vista.</td></tr>';
+      tbody.innerHTML = `
+        <tr class="empty-table-row">
+          <td colspan="8">
+            <div class="empty-state-box">
+              <div class="empty-state-icon"><i data-lucide="inbox"></i></div>
+              <h4>No hay pedidos en esta bandeja</h4>
+              <p>Los nuevos pedidos de Delivery y Recojo en Local aparecerán aquí automáticamente.</p>
+            </div>
+          </td>
+        </tr>
+      `;
+      refreshIcons();
       return;
     }
 
     tbody.innerHTML = filtered.map(o => {
       const statusInfo = getOrderStatusInfo(o);
       const itemsBrief = o.items.map(i => `${i.qty}x ${i.name}${i.variant ? ` (${i.variant})` : ''}`).join(', ');
-      const modalityBadge = o.fulfillmentType === 'mesa'
-        ? `<span class="kds-modality-pill mesa">MESA ${escapeHtml(o.tableNumber)}</span>`
-        : o.fulfillmentType === 'delivery'
-          ? '<span class="kds-modality-pill delivery">DELIVERY</span>'
-          : '<span class="kds-modality-pill pickup">RECOJO</span>';
+      const modalityBadge = o.fulfillmentType === 'delivery'
+        ? '<span class="kds-modality-pill delivery">DELIVERY</span>'
+        : '<span class="kds-modality-pill pickup">RECOJO</span>';
 
       let actionButtons = '';
       if (o.status === 'enviado') {
@@ -1905,7 +1860,7 @@
         } else {
           actionButtons = `
             <button class="btn-success" onclick="window.VendettaApp.setOrderStatus('${o.id}', 'entregado')">
-              Marcar Servido / Entregado
+              Entregar en Barra
             </button>
           `;
         }
@@ -1925,20 +1880,20 @@
 
       return `
         <tr>
-          <td><strong>#${o.id}</strong><br><small style="color:var(--text-muted);">${escapeHtml(o.date)}</small></td>
-          <td>${escapeHtml(o.customerName)}<br><small style="color:var(--text-secondary);">${escapeHtml(o.customerPhone)}</small></td>
-          <td>${modalityBadge}<br><small style="color:var(--text-muted);">${escapeHtml(o.address)}</small></td>
-          <td style="max-width:240px;" title="${escapeHtml(itemsBrief)}">
+          <td data-label="Pedido"><strong>#${o.id}</strong><br><small style="color:var(--text-muted);">${escapeHtml(o.date)}</small></td>
+          <td data-label="Cliente">${escapeHtml(o.customerName)}<br><small style="color:var(--text-secondary);">${escapeHtml(o.customerPhone)}</small></td>
+          <td data-label="Modalidad">${modalityBadge}<br><small style="color:var(--text-muted);">${escapeHtml(o.address)}</small></td>
+          <td data-label="Platos" style="max-width:240px;" title="${escapeHtml(itemsBrief)}">
             <div>${escapeHtml(itemsBrief)}</div>
             ${o.notes ? `<small style="color:var(--color-gold);">Nota: ${escapeHtml(o.notes)}</small>` : ''}
           </td>
-          <td>
+          <td data-label="Envío / Pago">
             ${o.fulfillmentType === 'delivery' ? `${o.distanceKm} km (${formatMoney(o.deliveryCost)})` : 'Sin envío'}
             <br><small style="color:var(--text-muted);">${escapeHtml(o.paymentMethod.toUpperCase())}</small>
           </td>
-          <td><strong class="text-gold">${formatMoney(o.total)}</strong></td>
-          <td><span class="status-badge ${statusInfo.badgeClass}">${escapeHtml(statusInfo.label)}</span></td>
-          <td><div class="caja-actions-cell">${actionButtons}</div></td>
+          <td data-label="Total"><strong class="text-gold">${formatMoney(o.total)}</strong></td>
+          <td data-label="Estado"><span class="status-badge ${statusInfo.badgeClass}">${escapeHtml(statusInfo.label)}</span></td>
+          <td data-label="Acción de Caja"><div class="caja-actions-cell">${actionButtons}</div></td>
         </tr>
       `;
     }).join('');
@@ -1952,8 +1907,8 @@
 
     if (kitchenOrders.length === 0) {
       kdsGrid.innerHTML = `
-        <div class="kds-empty-state">
-          <i data-lucide="check-circle-2" style="width:40px; height:40px; color:var(--color-success-light); margin-bottom:0.65rem;"></i>
+        <div class="empty-state-box" style="grid-column: 1 / -1;">
+          <div class="empty-state-icon"><i data-lucide="flame"></i></div>
           <h4>Sin comandas pendientes en Cocina</h4>
           <p>Cuando Caja acepte un pedido entrante aparecerá aquí automáticamente.</p>
         </div>
@@ -1963,7 +1918,7 @@
     }
 
     kdsGrid.innerHTML = kitchenOrders.map(o => {
-      const modClass = o.fulfillmentType === 'mesa' ? 'mesa' : o.fulfillmentType === 'delivery' ? 'delivery' : 'pickup';
+      const modClass = o.fulfillmentType === 'delivery' ? 'delivery' : 'pickup';
       const modText = getModalityLabel(o);
 
       return `
@@ -2016,23 +1971,23 @@
 
       return `
         <tr>
-          <td><img src="${escapeHtml(p.image)}" onerror="this.src='${FALLBACK_IMAGE}'" alt="${escapeHtml(p.name)}" style="width:44px;height:44px;border-radius:6px;object-fit:cover;"></td>
-          <td>
+          <td data-label="Imagen"><img src="${escapeHtml(p.image)}" onerror="this.src='${FALLBACK_IMAGE}'" alt="${escapeHtml(p.name)}" style="width:48px;height:48px;border-radius:8px;object-fit:cover;"></td>
+          <td data-label="Plato">
             <strong>${escapeHtml(p.name)}</strong>
             ${p.variants ? `<br><small style="color:var(--color-gold);">${p.variants.length} variantes</small>` : ''}
-            <br><small style="color:var(--text-muted);">${escapeHtml(p.description.substring(0, 48))}...</small>
+            <br><small style="color:var(--text-muted);">${escapeHtml(p.description.substring(0, 52))}...</small>
           </td>
-          <td><span>${escapeHtml(p.category)}</span></td>
-          <td style="max-width:210px;"><strong style="font-size:0.78rem;">${escapeHtml(priceText)}</strong></td>
-          <td>
+          <td data-label="Categoría"><span>${escapeHtml(p.category)}</span></td>
+          <td data-label="Precio" style="max-width:210px;"><strong style="font-size:0.8rem;">${escapeHtml(priceText)}</strong></td>
+          <td data-label="Disponibilidad">
             <button class="status-badge ${p.active ? 'status-entregado' : 'status-cancelado'}" onclick="window.VendettaApp.toggleProductActive('${p.id}')">
               ${p.active ? 'Disponible' : 'Agotado'}
             </button>
           </td>
-          <td>
-            <div style="display:flex; gap:6px;">
-              <button class="btn-sm btn-outline" onclick="window.VendettaApp.editProduct('${p.id}')" aria-label="Editar"><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
-              <button class="btn-sm btn-danger-outline" onclick="window.VendettaApp.deleteProduct('${p.id}')" aria-label="Eliminar"><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+          <td data-label="Acciones">
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-sm btn-outline" onclick="window.VendettaApp.editProduct('${p.id}')" aria-label="Editar"><i data-lucide="pencil" style="width:14px;height:14px;"></i> <span>Editar</span></button>
+              <button class="btn-sm btn-danger-outline" onclick="window.VendettaApp.deleteProduct('${p.id}')" aria-label="Eliminar"><i data-lucide="trash-2" style="width:14px;height:14px;"></i> <span>Eliminar</span></button>
             </div>
           </td>
         </tr>
@@ -2047,20 +2002,31 @@
     if (!tbody) return;
 
     if (state.reservations.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:2rem;">No hay reservas registradas.</td></tr>';
+      tbody.innerHTML = `
+        <tr class="empty-table-row">
+          <td colspan="8">
+            <div class="empty-state-box">
+              <div class="empty-state-icon"><i data-lucide="calendar-days"></i></div>
+              <h4>No hay reservas registradas</h4>
+              <p>Las reservas enviadas desde la sección de Reservas aparecerán aquí.</p>
+            </div>
+          </td>
+        </tr>
+      `;
+      refreshIcons();
       return;
     }
 
     tbody.innerHTML = state.reservations.map(r => `
       <tr>
-        <td><strong>#${r.id}</strong></td>
-        <td>${escapeHtml(r.nombre)}</td>
-        <td>${escapeHtml(r.telefono)}</td>
-        <td>${escapeHtml(r.fecha)} &bull; <strong>${escapeHtml(r.hora)}</strong></td>
-        <td>${escapeHtml(r.personas)} personas</td>
-        <td>${escapeHtml(r.ocasion)}<br><small style="color:var(--text-muted);">${escapeHtml(r.notas)}</small></td>
-        <td><span class="status-badge ${r.estado === 'confirmada' ? 'status-entregado' : 'status-cancelado'}">${escapeHtml(r.estado)}</span></td>
-        <td>
+        <td data-label="Código"><strong>#${r.id}</strong></td>
+        <td data-label="Cliente">${escapeHtml(r.nombre)}</td>
+        <td data-label="Teléfono">${escapeHtml(r.telefono)}</td>
+        <td data-label="Fecha y Hora">${escapeHtml(r.fecha)} &bull; <strong>${escapeHtml(r.hora)}</strong></td>
+        <td data-label="Personas">${escapeHtml(r.personas)} personas</td>
+        <td data-label="Ocasión">${escapeHtml(r.ocasion)}<br><small style="color:var(--text-muted);">${escapeHtml(r.notas)}</small></td>
+        <td data-label="Estado"><span class="status-badge ${r.estado === 'confirmada' ? 'status-entregado' : 'status-cancelado'}">${escapeHtml(r.estado)}</span></td>
+        <td data-label="Acciones">
           <button class="btn-sm btn-danger-outline" onclick="window.VendettaApp.deleteReservation('${r.id}')">Cancelar</button>
         </td>
       </tr>
@@ -2092,51 +2058,27 @@
     }
   }
 
-  function initPromoModalAndTimer() {
-    const promoModal = document.getElementById('offersModal');
-    const closePromoBtn = document.getElementById('closeOffersModal');
-    const claimHeroBtn = document.getElementById('claimHeroPromoBtn');
-    const claimModalBtn = document.getElementById('claimPromoModalBtn');
+  function initHeroActions() {
+    const promosBtn = document.getElementById('heroGoPromosBtn');
+    const exploreBtn = document.getElementById('heroExploreMenuBtn');
+    const menuCtrl = document.getElementById('menuControlBar');
 
-    if (claimHeroBtn) {
-      claimHeroBtn.addEventListener('click', () => {
-        addToCart('p-2', 1); // Parrilla Power
-        const drawerBackdrop = document.getElementById('cartDrawerBackdrop');
-        if (drawerBackdrop) drawerBackdrop.classList.add('active');
+    if (promosBtn) {
+      promosBtn.addEventListener('click', () => {
+        state.currentCategory = 'promociones';
+        renderCategoryTabs();
+        renderMenuProducts();
+        if (menuCtrl) menuCtrl.scrollIntoView({ behavior: 'smooth' });
       });
     }
 
-    if (claimModalBtn) {
-      claimModalBtn.addEventListener('click', () => {
-        addToCart('p-3', 1); // Promo Pizza
-        if (promoModal) promoModal.classList.remove('active');
-        const drawerBackdrop = document.getElementById('cartDrawerBackdrop');
-        if (drawerBackdrop) drawerBackdrop.classList.add('active');
+    if (exploreBtn) {
+      exploreBtn.addEventListener('click', () => {
+        state.currentCategory = 'all';
+        renderCategoryTabs();
+        renderMenuProducts();
+        if (menuCtrl) menuCtrl.scrollIntoView({ behavior: 'smooth' });
       });
-    }
-
-    if (closePromoBtn && promoModal) {
-      closePromoBtn.addEventListener('click', () => promoModal.classList.remove('active'));
-    }
-
-    const hasSeenPromo = sessionStorage.getItem(STORAGE_KEYS.PROMO_SHOWN);
-    if (!hasSeenPromo && promoModal) {
-      setTimeout(() => {
-        promoModal.classList.add('active');
-        sessionStorage.setItem(STORAGE_KEYS.PROMO_SHOWN, 'true');
-      }, 1200);
-    }
-
-    const timerText = document.getElementById('promoTimerText');
-    if (timerText) {
-      let secondsLeft = 4 * 3600 + 28 * 60 + 15;
-      setInterval(() => {
-        if (secondsLeft > 0) secondsLeft--;
-        const h = String(Math.floor(secondsLeft / 3600)).padStart(2, '0');
-        const m = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, '0');
-        const s = String(secondsLeft % 60).padStart(2, '0');
-        timerText.textContent = `${h}h ${m}m ${s}s`;
-      }, 1000);
     }
   }
 
@@ -2145,17 +2087,19 @@
   // --------------------------------------------------------------------------
   function initEventListeners() {
     const openCartBtn = document.getElementById('openCartBtn');
+    const mobileCartBarBtn = document.getElementById('mobileCartBarBtn');
     const closeCartDrawerBtn = document.getElementById('closeCartDrawerBtn');
     const cartDrawerBackdrop = document.getElementById('cartDrawerBackdrop');
     const btnClearCart = document.getElementById('btnClearCart');
     const btnGoToCheckout = document.getElementById('btnGoToCheckout');
 
-    if (openCartBtn && cartDrawerBackdrop) {
-      openCartBtn.addEventListener('click', () => {
-        renderCartDrawer();
-        cartDrawerBackdrop.classList.add('active');
-      });
-    }
+    const openDrawerHandler = () => {
+      renderCartDrawer();
+      if (cartDrawerBackdrop) cartDrawerBackdrop.classList.add('active');
+    };
+
+    if (openCartBtn) openCartBtn.addEventListener('click', openDrawerHandler);
+    if (mobileCartBarBtn) mobileCartBarBtn.addEventListener('click', openDrawerHandler);
     if (closeCartDrawerBtn && cartDrawerBackdrop) {
       closeCartDrawerBtn.addEventListener('click', () => cartDrawerBackdrop.classList.remove('active'));
     }
@@ -2223,10 +2167,8 @@
 
     const optDelivery = document.getElementById('optionDelivery');
     const optPickup = document.getElementById('optionPickup');
-    const optMesa = document.getElementById('optionMesa');
     if (optDelivery) optDelivery.addEventListener('click', () => setFulfillmentMode('delivery'));
     if (optPickup) optPickup.addEventListener('click', () => setFulfillmentMode('pickup'));
-    if (optMesa) optMesa.addEventListener('click', () => setFulfillmentMode('mesa'));
 
     const pmOptions = document.querySelectorAll('.pm-option');
     pmOptions.forEach(opt => {
@@ -2347,28 +2289,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // 16. SOPORTE QR EN MESA (?mesa=X)
-  // --------------------------------------------------------------------------
-  function checkQrTableParam() {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const mesa = params.get('mesa');
-      if (mesa) {
-        const tableNum = parseInt(mesa, 10);
-        if (tableNum >= 1 && tableNum <= 20) {
-          state.fulfillmentMode = 'mesa';
-          const select = document.getElementById('orderTableNumber');
-          if (select) select.value = String(tableNum);
-          showToast(`Mesa ${tableNum} detectada automáticamente.`, 'success');
-        }
-      }
-    } catch (e) {
-      // Ignorar si URLSearchParams falla
-    }
-  }
-
-  // --------------------------------------------------------------------------
-  // 17. API PÚBLICA EN WINDOW
+  // 16. API PÚBLICA EN WINDOW
   // --------------------------------------------------------------------------
   window.VendettaApp = {
     selectVariant: (productId, variantIndex) => {
@@ -2457,9 +2378,8 @@
     initReservationsModule();
     initReviewsModule();
     initAdminModule();
-    initPromoModalAndTimer();
+    initHeroActions();
     initEventListeners();
-    checkQrTableParam();
     updateDeliveryCostCalculation();
     updateActiveTrackingIndicators();
     refreshIcons();

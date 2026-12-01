@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vendetta | Carnes · Pizzas · Parrillas</title>
-  <meta name="description" content="Vendetta: Carnes al cilindro, pizzas artesanales y parrillas al carbón. Pide directo a tu mesa, para recoger o por delivery sin intermediarios.">
+  <meta name="description" content="Vendetta: Carnes al cilindro, pizzas artesanales y parrillas al carbón. Pide directo para delivery o recojo en local sin intermediarios.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -86,7 +86,7 @@
     <!-- ============================================== -->
     <div id="clientViewContainer" class="view-section active">
 
-      <!-- HERO BANNER -->
+      <!-- HERO BANNER (SIN TARJETAS DE EJEMPLO FICTICIAS) -->
       <section class="hero-section">
         <div class="hero-content">
           <div class="hero-badge">
@@ -94,40 +94,33 @@
             <span>Fuego Real · Brasas &amp; Horno Artesanal</span>
           </div>
           <h1 class="hero-title">
-            Sabor nocturno a la brasa, <span class="text-gradient">directo a tu mesa o casa.</span>
+            Sabor nocturno a la brasa, <span class="text-gradient">directo a tu puerta.</span>
           </h1>
           <p class="hero-description">
-            Chancho al palo y al cilindro, parrillas abundantes, pizzas artesanales, hamburguesas al grill y piqueos para compartir. Pide directo sin comisiones de apps.
+            Chancho al palo y al cilindro, parrillas abundantes, pizzas artesanales, hamburguesas al grill y piqueos para compartir. Pide para delivery o recojo en local sin comisiones.
           </p>
           <div class="hero-highlights">
             <div class="highlight-chip">
-              <i data-lucide="utensils" class="chip-lucide"></i>
-              <span>Pedir desde tu Mesa</span>
+              <i data-lucide="bike" class="chip-lucide"></i>
+              <span>Delivery Express</span>
             </div>
             <div class="highlight-chip">
-              <i data-lucide="bike" class="chip-lucide"></i>
-              <span>Delivery &amp; Recojo</span>
+              <i data-lucide="store" class="chip-lucide"></i>
+              <span>Recojo en Local</span>
             </div>
             <div class="highlight-chip">
               <i data-lucide="credit-card" class="chip-lucide"></i>
               <span>Yape / Plin / Tarjetas</span>
             </div>
           </div>
-        </div>
-
-        <div class="hero-banner-promo" id="heroPromoTrigger">
-          <div class="promo-glow"></div>
-          <div class="promo-card-mini">
-            <span class="promo-tag">PROMOCIÓN DESTACADA</span>
-            <h3>Parrilla Power</h3>
-            <p>Mollejitas, pancitas, anticuchos, chorizo, chuleta de cerdo y sangría de 1 Lt. para disfrutar al máximo.</p>
-            <div class="promo-price-row">
-              <span class="old-price">S/ 78.00</span>
-              <span class="new-price">S/ 64.90</span>
-            </div>
-            <button class="btn-primary btn-sm" id="claimHeroPromoBtn">
-              <i data-lucide="plus"></i>
-              <span>Agregar al Pedido</span>
+          <div class="hero-cta-row">
+            <button class="btn-primary" id="heroGoPromosBtn">
+              <i data-lucide="tag"></i>
+              <span>Ver Promociones Reales</span>
+            </button>
+            <button class="btn-outline" id="heroExploreMenuBtn">
+              <i data-lucide="utensils-crossed"></i>
+              <span>Explorar Toda la Carta</span>
             </button>
           </div>
         </div>
@@ -249,9 +242,9 @@
             <p>La satisfacción en cada parrilla, pizza y servicio es nuestro sello.</p>
           </div>
           <div class="rating-overview-card" id="ratingOverviewCard">
-            <div class="score-number" id="averageScore">4.9</div>
+            <div class="score-number" id="averageScore">0.0</div>
             <div class="stars-visual" id="averageStars"></div>
-            <span class="total-reviews-count" id="totalReviewsCount">Basado en reseñas</span>
+            <span class="total-reviews-count" id="totalReviewsCount">Sin reseñas aún</span>
           </div>
         </div>
 
@@ -275,16 +268,14 @@
               <div class="form-group">
                 <label for="revTipo">¿Qué deseas calificar?</label>
                 <select id="revTipo" required>
-                  <option value="local">Experiencia en Salón / Mesa</option>
+                  <option value="local">Experiencia en el Local</option>
                   <option value="delivery">Servicio de Delivery &amp; Empaque</option>
                   <option value="producto">Un Plato o Producto Específico</option>
                 </select>
               </div>
               <div class="form-group hidden" id="revProductSelectGroup">
                 <label for="revProductoId">Selecciona el Plato</label>
-                <select id="revProductoId">
-                  <!-- Dinámico -->
-                </select>
+                <select id="revProductoId"></select>
               </div>
               <div class="form-group">
                 <label for="revNombre">Tu Nombre</label>
@@ -302,13 +293,11 @@
           <div class="reviews-list-container">
             <div class="reviews-filter-pills">
               <button class="filter-pill active" data-filter="all">Todas</button>
-              <button class="filter-pill" data-filter="local">Salón</button>
+              <button class="filter-pill" data-filter="local">Local</button>
               <button class="filter-pill" data-filter="delivery">Delivery</button>
               <button class="filter-pill" data-filter="producto">Platos</button>
             </div>
-            <div class="reviews-feed" id="reviewsFeed">
-              <!-- Renderizado por app.js -->
-            </div>
+            <div class="reviews-feed" id="reviewsFeed"></div>
           </div>
         </div>
       </section>
@@ -340,7 +329,7 @@
             <i data-lucide="banknote"></i>
           </div>
           <div class="metric-info">
-            <span class="metric-label">Ingresos del Día</span>
+            <span class="metric-label">Ingresos</span>
             <span class="metric-val" id="metricTotalIncome">S/ 0.00</span>
           </div>
         </div>
@@ -349,7 +338,7 @@
             <i data-lucide="flame"></i>
           </div>
           <div class="metric-info">
-            <span class="metric-label">En Cocina Ahora</span>
+            <span class="metric-label">En Cocina</span>
             <span class="metric-val" id="metricKitchenOrders">0</span>
           </div>
         </div>
@@ -358,7 +347,7 @@
             <i data-lucide="package-check"></i>
           </div>
           <div class="metric-info">
-            <span class="metric-label">Total Pedidos</span>
+            <span class="metric-label">Pedidos</span>
             <span class="metric-val" id="metricTotalOrders">0</span>
           </div>
         </div>
@@ -369,6 +358,15 @@
           <div class="metric-info">
             <span class="metric-label">Reservas</span>
             <span class="metric-val" id="metricTotalReservations">0</span>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon-wrap gold">
+            <i data-lucide="star"></i>
+          </div>
+          <div class="metric-info">
+            <span class="metric-label">Calificación</span>
+            <span class="metric-val" id="metricAvgRating">0.0</span>
           </div>
         </div>
       </div>
@@ -403,13 +401,13 @@
         </button>
       </div>
 
-      <!-- PESTAÑA 1: CAJA (RECEPCIÓN Y DESPACHO) -->
+      <!-- PESTAÑA 1: CAJA -->
       <div class="admin-tab-pane active" id="pane-caja">
         <div class="admin-card-pane">
           <div class="pane-header">
             <div>
               <h3>Caja — Recepción y Despacho</h3>
-              <p class="pane-subtitle">Acepta pedidos nuevos para enviarlos a Cocina y despacha las comandas listas según modalidad.</p>
+              <p class="pane-subtitle">Acepta pedidos nuevos para enviarlos a Cocina y despacha las comandas listas.</p>
             </div>
             <div class="caja-header-actions">
               <div class="caja-filter-pills" id="cajaFilterPills">
@@ -426,12 +424,12 @@
             </div>
           </div>
           <div class="orders-table-wrapper">
-            <table class="admin-table">
+            <table class="admin-table responsive-admin-table">
               <thead>
                 <tr>
                   <th>Pedido</th>
                   <th>Cliente</th>
-                  <th>Modalidad / Mesa</th>
+                  <th>Modalidad</th>
                   <th>Detalle de Platos</th>
                   <th>Envío / Pago</th>
                   <th>Total</th>
@@ -439,15 +437,13 @@
                   <th>Acción de Caja</th>
                 </tr>
               </thead>
-              <tbody id="ordersTableBody">
-                <!-- Renderizado dinámico -->
-              </tbody>
+              <tbody id="ordersTableBody"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- PESTAÑA 2: COCINA (COMANDAS / KDS) -->
+      <!-- PESTAÑA 2: COCINA (KDS) -->
       <div class="admin-tab-pane" id="pane-cocina">
         <div class="admin-card-pane">
           <div class="pane-header">
@@ -460,9 +456,7 @@
               <span>En vivo</span>
             </span>
           </div>
-          <div class="kds-grid" id="kdsGrid">
-            <!-- Tarjetas KDS renderizadas por app.js -->
-          </div>
+          <div class="kds-grid" id="kdsGrid"></div>
         </div>
       </div>
 
@@ -480,7 +474,7 @@
             </button>
           </div>
           <div class="orders-table-wrapper">
-            <table class="admin-table">
+            <table class="admin-table responsive-admin-table">
               <thead>
                 <tr>
                   <th>Imagen</th>
@@ -491,9 +485,7 @@
                   <th>Acciones</th>
                 </tr>
               </thead>
-              <tbody id="adminProductsTableBody">
-                <!-- Renderizado por app.js -->
-              </tbody>
+              <tbody id="adminProductsTableBody"></tbody>
             </table>
           </div>
           <div class="pane-footer-actions">
@@ -502,7 +494,7 @@
         </div>
       </div>
 
-      <!-- PESTAÑA 4: CONFIGURACIÓN DE LOCAL, DELIVERY Y PIN -->
+      <!-- PESTAÑA 4: CONFIGURACIÓN -->
       <div class="admin-tab-pane" id="pane-config">
         <div class="admin-card-pane">
           <h3>Configuración del Local, Tarifas de Delivery y Seguridad</h3>
@@ -557,7 +549,7 @@
         </div>
       </div>
 
-      <!-- PESTAÑA 5: HORARIOS DE ATENCIÓN -->
+      <!-- PESTAÑA 5: HORARIOS -->
       <div class="admin-tab-pane" id="pane-hours">
         <div class="admin-card-pane">
           <h3>Control de Horarios y Disponibilidad</h3>
@@ -575,11 +567,11 @@
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label for="cfgPickupOpen">Apertura Salón / Recojo (HH:MM)</label>
+                <label for="cfgPickupOpen">Apertura Recojo en Local (HH:MM)</label>
                 <input type="time" id="cfgPickupOpen" required>
               </div>
               <div class="form-group">
-                <label for="cfgPickupClose">Cierre Salón / Recojo (HH:MM)</label>
+                <label for="cfgPickupClose">Cierre Recojo en Local (HH:MM)</label>
                 <input type="time" id="cfgPickupClose" required>
               </div>
             </div>
@@ -602,7 +594,7 @@
             <h3>Reservas de Mesa Registradas</h3>
           </div>
           <div class="orders-table-wrapper">
-            <table class="admin-table">
+            <table class="admin-table responsive-admin-table">
               <thead>
                 <tr>
                   <th>Código</th>
@@ -615,9 +607,7 @@
                   <th>Acciones</th>
                 </tr>
               </thead>
-              <tbody id="reservationsTableBody">
-                <!-- Renderizado por app.js -->
-              </tbody>
+              <tbody id="reservationsTableBody"></tbody>
             </table>
           </div>
         </div>
@@ -640,7 +630,7 @@
             </div>
           </div>
           <p class="footer-text">
-            Brasas encendidas, chancho al cilindro, parrillas generosas y pizzas artesanales para disfrutar en nuestra mesa o recibir en tu puerta.
+            Brasas encendidas, chancho al cilindro, parrillas generosas y pizzas artesanales para recibir en casa o recoger en nuestro local.
           </p>
           <div class="footer-socials">
             <a href="#menu" class="social-icon" aria-label="Instagram"><i data-lucide="instagram"></i></a>
@@ -658,7 +648,7 @@
         </div>
         <div class="footer-col">
           <h4>Atención &amp; Pedidos</h4>
-          <p class="footer-contact-line"><i data-lucide="store"></i><span>Pedidos en Mesa (QR), Recojo y Delivery</span></p>
+          <p class="footer-contact-line"><i data-lucide="store"></i><span>Delivery Express y Recojo en Local</span></p>
           <p class="footer-contact-line"><i data-lucide="phone"></i><span>WhatsApp Central: +51 987 654 321</span></p>
           <p class="footer-contact-line"><i data-lucide="clock"></i><span>Martes a Domingo: 12:00 PM - 11:30 PM</span></p>
         </div>
@@ -670,6 +660,20 @@
 
   </div>
 
+  <!-- BARRA FLOTANTE INFERIOR DE CARRITO EN MÓVILES -->
+  <div class="mobile-cart-bar hidden" id="mobileCartBar">
+    <button type="button" class="mobile-cart-bar-btn" id="mobileCartBarBtn">
+      <div class="mcb-left">
+        <i data-lucide="shopping-bag"></i>
+        <span id="mobileCartBarLabel">Ver mi pedido (0)</span>
+      </div>
+      <div class="mcb-right">
+        <span id="mobileCartBarTotal">S/ 0.00</span>
+        <i data-lucide="arrow-right"></i>
+      </div>
+    </button>
+  </div>
+
   <!-- BOTÓN FLOTANTE DE SEGUIMIENTO DE PEDIDO ACTIVO -->
   <button class="floating-track-btn hidden" id="floatingTrackOrderBtn" aria-label="Seguir mi pedido en vivo">
     <span class="ftb-pulse"></span>
@@ -679,50 +683,6 @@
       <span class="ftb-status" id="floatingTrackStatus">En revisión</span>
     </div>
   </button>
-
-  <!-- ============================================== -->
-  <!-- MODAL DE PROMOCIÓN DESTACADA                   -->
-  <!-- ============================================== -->
-  <div class="modal-backdrop" id="offersModal">
-    <div class="modal-dialog modal-promo">
-      <button class="modal-close-btn" id="closeOffersModal" aria-label="Cerrar ventana">
-        <i data-lucide="x"></i>
-      </button>
-      <div class="promo-modal-header">
-        <span class="promo-fire-badge">
-          <i data-lucide="flame"></i>
-          <span>PROMO DEL DÍA</span>
-        </span>
-        <h2>VENDETTA NIGHTS</h2>
-        <p>Pide directo sin recargos de aplicaciones y disfruta de nuestras promos al carbón</p>
-      </div>
-      <div class="promo-modal-body">
-        <div class="promo-visual">
-          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80" alt="Promo Pizza Vendetta" class="promo-img">
-          <div class="promo-percent-badge">COMBO ESPECIAL</div>
-        </div>
-        <div class="promo-details">
-          <h3>Promo Pizza Vendetta</h3>
-          <p class="promo-desc">
-            1 Pizza Grande a elección (Americana, Peperoni, Napolitana o Margarita) + porción de alitas crocantes + gaseosa grande.
-          </p>
-          <div class="promo-pricing">
-            <span class="old-p">S/ 62.00</span>
-            <span class="new-p">S/ 49.90</span>
-          </div>
-          <div class="promo-timer" id="promoCountdown">
-            <i data-lucide="clock"></i>
-            <span>Disponible hoy por: </span>
-            <strong id="promoTimerText">04h 28m 15s</strong>
-          </div>
-          <button class="btn-primary btn-block" id="claimPromoModalBtn">
-            <i data-lucide="shopping-bag"></i>
-            <span>Agregar Promo Pizza al Carrito</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- ============================================== -->
   <!-- DRAWER LATERAL DEL CARRITO DE COMPRAS          -->
@@ -740,9 +700,7 @@
         </button>
       </div>
 
-      <div class="cart-items-container" id="cartItemsContainer">
-        <!-- Renderizado dinámico -->
-      </div>
+      <div class="cart-items-container" id="cartItemsContainer"></div>
 
       <div class="cart-drawer-footer" id="cartDrawerFooter">
         <div class="cart-summary-lines">
@@ -751,7 +709,7 @@
             <span id="cartSubtotalText">S/ 0.00</span>
           </div>
           <div class="summary-line estimated-delivery-line">
-            <span>Entrega / Servicio</span>
+            <span>Entrega</span>
             <span id="cartEstimatedDeliveryText">Elige modalidad en checkout</span>
           </div>
           <div class="summary-line total-line">
@@ -770,7 +728,7 @@
   </div>
 
   <!-- ============================================== -->
-  <!-- MODAL DE CHECKOUT (DELIVERY / RECOJO / MESA)   -->
+  <!-- MODAL DE CHECKOUT (DELIVERY / RECOJO)          -->
   <!-- ============================================== -->
   <div class="modal-backdrop" id="checkoutModal">
     <div class="modal-dialog modal-checkout">
@@ -780,7 +738,7 @@
       <div class="checkout-header">
         <span class="checkout-step-badge">CONFIRMAR COMANDA</span>
         <h2>Finalizar Pedido</h2>
-        <p>Elige si deseas recibir por delivery, recoger en barra o pedir desde tu mesa.</p>
+        <p>Elige si deseas recibir por delivery o recoger directamente en nuestro local.</p>
       </div>
 
       <div class="checkout-layout">
@@ -800,27 +758,21 @@
             </div>
           </div>
 
-          <!-- MODALIDAD DE ENTREGA -->
+          <!-- MODALIDAD DE ENTREGA (SOLO DELIVERY Y RECOJO) -->
           <div class="checkout-section-group">
-            <h4 class="cs-title">2. Modalidad del Pedido</h4>
-            <div class="fulfillment-selector fulfillment-three-cols">
+            <h4 class="cs-title">2. Modalidad de Entrega</h4>
+            <div class="fulfillment-selector fulfillment-two-cols">
               <label class="fulfillment-option active" id="optionDelivery">
                 <input type="radio" name="fulfillmentType" value="delivery" checked>
                 <span class="radio-icon"><i data-lucide="bike"></i></span>
-                <span class="radio-title">Delivery</span>
+                <span class="radio-title">Delivery a Domicilio</span>
                 <span class="radio-desc">Envío calculado por Km</span>
               </label>
               <label class="fulfillment-option" id="optionPickup">
                 <input type="radio" name="fulfillmentType" value="pickup">
-                <span class="radio-icon"><i data-lucide="shopping-bag"></i></span>
+                <span class="radio-icon"><i data-lucide="store"></i></span>
                 <span class="radio-title">Recojo en Local</span>
                 <span class="radio-desc">Sin costo de envío</span>
-              </label>
-              <label class="fulfillment-option" id="optionMesa">
-                <input type="radio" name="fulfillmentType" value="mesa">
-                <span class="radio-icon"><i data-lucide="utensils"></i></span>
-                <span class="radio-title">Pedir en Mesa</span>
-                <span class="radio-desc">Consumo en restaurante</span>
               </label>
             </div>
           </div>
@@ -890,41 +842,7 @@
               <div class="pib-text">
                 <strong id="pickupStoreName">Vendetta — Carnes · Pizzas · Parrillas</strong>
                 <p id="pickupStoreAddress">Retiro directo en nuestra barra de despacho sin costo adicional.</p>
-                <p class="pib-time">Te notificaremos en vivo cuando tu pedido esté listo para recoger.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- DETALLES PRESENCIAL EN MESA -->
-          <div class="checkout-section-group hidden" id="mesaDetailsBlock">
-            <h4 class="cs-title">3. Consumo Presencial en Mesa</h4>
-            <div class="mesa-selector-card">
-              <div class="form-group">
-                <label for="orderTableNumber">Número de Mesa (Obligatorio)</label>
-                <select id="orderTableNumber">
-                  <option value="">Selecciona tu número de mesa...</option>
-                  <option value="1">Mesa 1</option>
-                  <option value="2">Mesa 2</option>
-                  <option value="3">Mesa 3</option>
-                  <option value="4">Mesa 4</option>
-                  <option value="5">Mesa 5</option>
-                  <option value="6">Mesa 6</option>
-                  <option value="7">Mesa 7</option>
-                  <option value="8">Mesa 8</option>
-                  <option value="9">Mesa 9</option>
-                  <option value="10">Mesa 10</option>
-                  <option value="11">Mesa 11</option>
-                  <option value="12">Mesa 12</option>
-                  <option value="13">Mesa 13</option>
-                  <option value="14">Mesa 14</option>
-                  <option value="15">Mesa 15</option>
-                  <option value="16">Mesa 16</option>
-                  <option value="17">Mesa 17</option>
-                  <option value="18">Mesa 18</option>
-                  <option value="19">Mesa 19</option>
-                  <option value="20">Mesa 20</option>
-                </select>
-                <span class="field-hint">Tu orden irá directo a Caja y Cocina para servirla en tu mesa. Sin costo de envío.</span>
+                <p class="pib-time">Te avisaremos en vivo cuando tu pedido esté listo para recoger.</p>
               </div>
             </div>
           </div>
@@ -1060,7 +978,7 @@
         <div class="track-step" data-step="3">
           <div class="ts-circle"><i data-lucide="package-check"></i></div>
           <div class="ts-content">
-            <strong>3. Listo para entrega</strong>
+            <strong id="trackStep3Title">3. En camino / Listo para recoger</strong>
             <span id="trackStep3Copy">Tu pedido está listo</span>
           </div>
         </div>
@@ -1073,9 +991,7 @@
         </div>
       </div>
 
-      <div class="tracking-order-summary" id="trackingOrderSummary">
-        <!-- Items del pedido activo -->
-      </div>
+      <div class="tracking-order-summary" id="trackingOrderSummary"></div>
 
       <div class="tracking-footer-actions">
         <button class="btn-outline btn-sm hidden" id="btnDismissTracking">Finalizar Seguimiento</button>
